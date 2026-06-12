@@ -1,26 +1,190 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Dark editorial palette: near-black blue ink, warm paper, brass gold.
+     Neutrals are tinted toward the brand blue hue (oklch hue ~270). */
+  --color-ink: oklch(0.17 0.018 270);            /* page background #0c0e16 */
+  --color-ink-deep: oklch(0.14 0.016 270);       /* hero scrims, footer */
+  --color-surface: oklch(0.21 0.02 270);         /* card background #141722 */
+  --color-elevated: oklch(0.25 0.022 270);       /* raised surfaces */
+  --color-paper: oklch(0.97 0.006 85);           /* primary text (near white) */
+  --color-paper-dim: oklch(0.90 0.008 85);       /* secondary text (WCAG AA on ink) */
+  --color-mist: oklch(0.82 0.01 250);            /* muted text, lifted to read near-white */
+  --color-line: oklch(0.34 0.02 270);            /* borders */
+  --color-line-soft: oklch(0.28 0.018 270);
+  --color-gold: oklch(0.74 0.085 80);            /* warm brass #c9a468 */
+  --color-gold-bright: oklch(0.82 0.095 84);
+  --color-gold-deep: oklch(0.58 0.08 75);
+  --color-ok: oklch(0.66 0.12 160);              /* badge disponibile */
+  --color-warn: oklch(0.75 0.14 75);             /* badge trattativa */
+  --color-danger: oklch(0.58 0.16 25);           /* badge venduto */
+
+  --font-sans: Verdana, Geneva, "DejaVu Sans", Tahoma, sans-serif;
+  --font-display: var(--font-montserrat);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --shadow-card: 0 8px 32px rgba(4, 6, 14, 0.25);
+  --shadow-card-hover: 0 16px 48px rgba(4, 6, 14, 0.45);
+
+  --radius-card: 1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ------- editorial primitives ------- */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.gold-rule {
+  display: block;
+  height: 1px;
+  background-color: var(--color-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.gold-rule.is-visible {
+  transition: transform 0.6s var(--ease-out-strong);
+  transform: scaleX(1);
+}
+
+/* Scrim for photography-led sections: keeps copy AA-readable on any photo */
+.scrim-b {
+  background: linear-gradient(
+    to top,
+    oklch(0.1 0.014 270 / 0.99) 0%,
+    oklch(0.1 0.014 270 / 0.82) 38%,
+    oklch(0.1 0.014 270 / 0.42) 70%,
+    oklch(0.1 0.014 270 / 0.12) 100%
+  );
+}
+
+.hairline {
+  border-color: var(--color-line-soft);
+}
+
+/* Liquid glass: floating translucent surface with a subtle rim light.
+   Used by the navbar pill, adapted from the supplied header spec. */
+.liquid-glass {
+  background: oklch(0.14 0.016 270 / 0.55);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: none;
+  box-shadow: inset 0 1px 1px oklch(0.96 0.008 85 / 0.08), var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: linear-gradient(
+    180deg,
+    oklch(0.74 0.085 80 / 0.45) 0%,
+    oklch(0.96 0.008 85 / 0.12) 20%,
+    oklch(0.96 0.008 85 / 0) 42%,
+    oklch(0.96 0.008 85 / 0) 60%,
+    oklch(0.96 0.008 85 / 0.1) 80%,
+    oklch(0.74 0.085 80 / 0.35) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Reveal helpers driven by GSAP: start hidden only when JS is on */
+html.has-js .gs-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-js .gs-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Google Maps embed: tone the bright iframe toward the dark editorial palette
+   without touching Google's attribution legibility too aggressively. */
+.map-embed {
+  filter: grayscale(0.25) contrast(0.92) brightness(0.92);
+}
+
+/* Lightbox: keep it on-brand */
+.yarl__root {
+  --yarl__color_backdrop: oklch(0.12 0.014 270 / 0.96);
+}
+
+/* Legal / long-form prose (privacy, cookie policy) */
+.legal h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-paper);
+  margin-bottom: 0.5rem;
+}
+.legal p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.legal a {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

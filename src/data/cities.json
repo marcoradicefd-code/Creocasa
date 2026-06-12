@@ -1,0 +1,102 @@
+{
+ "Solaro": {
+  "lat": 45.613706,
+  "lng": 9.0800031,
+  "province": "MI"
+ },
+ "Limbiate": {
+  "lat": 45.5984024,
+  "lng": 9.1194356,
+  "province": "MB"
+ },
+ "Ceriano Laghetto": {
+  "lat": 45.6283491,
+  "lng": 9.0807968,
+  "province": "MB"
+ },
+ "Caronno Pertusella": {
+  "lat": 45.5971023,
+  "lng": 9.0509248,
+  "province": "VA"
+ },
+ "Saronno": {
+  "lat": 45.6272691,
+  "lng": 9.0345548,
+  "province": "VA"
+ },
+ "Cogliate": {
+  "lat": 45.6453517,
+  "lng": 9.0821214,
+  "province": "MB"
+ },
+ "Milano": {
+  "lat": 45.4641943,
+  "lng": 9.1896346,
+  "province": "MI"
+ },
+ "Seveso": {
+  "lat": 45.6434655,
+  "lng": 9.1373787,
+  "province": "MB"
+ },
+ "Limido Comasco": {
+  "lat": 45.6853907,
+  "lng": 8.9758311,
+  "province": "CO"
+ },
+ "Vanzaghello": {
+  "lat": 45.5792526,
+  "lng": 8.7823717,
+  "province": "MI"
+ },
+ "Garbagnate Milanese": {
+  "lat": 45.5737135,
+  "lng": 9.0764918,
+  "province": "MI"
+ },
+ "Desio": {
+  "lat": 45.6183103,
+  "lng": 9.2081245,
+  "province": "MB"
+ },
+ "Gerenzano": {
+  "lat": 45.638723,
+  "lng": 9.0003063,
+  "province": "VA"
+ },
+ "Rovello Porro": {
+  "lat": 45.6571622,
+  "lng": 9.0377742,
+  "province": "CO"
+ },
+ "Cislago": {
+  "lat": 45.6587762,
+  "lng": 8.9719319,
+  "province": "VA"
+ },
+ "Misinto": {
+  "lat": 45.6586923,
+  "lng": 9.0806409,
+  "province": "MB"
+ },
+ "Cesate": {
+  "lat": 45.596435,
+  "lng": 9.0780147,
+  "province": "MI"
+ },
+ "Barlassina": {
+  "lat": 45.656416,
+  "lng": 9.1301014,
+  "province": "MB"
+ },
+ "Bregnano": {
+  "lat": 45.6971263,
+  "lng": 9.0595206,
+  "province": "CO"
+ },
+ "Meda": {
+  "lat": 45.6625046,
+  "lng": 9.1567532,
+  "province": "MB"
+ }
+}

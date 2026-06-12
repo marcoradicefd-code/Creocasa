@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Creocasa
 
-## Getting Started
+Website for **Creocasa**, a real estate agency in Solaro (MI) active since 1988,
+serving the Brianza Ovest area. Dark editorial, photography-led, mobile-first.
 
-First, run the development server:
+Built with Next.js 15 (App Router) + TypeScript, Tailwind v4, GSAP/ScrollTrigger,
+Lenis and Motion. No backend: property data is a static JSON dataset and forms hand
+off to WhatsApp/email.
+
+See **PRODUCT.md** for product context and **DESIGN.md** for the design system.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+pnpm build        # production build (type-check + lint + 84 static/SSG pages)
+pnpm start        # serve the production build
+pnpm lint         # eslint
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose | Default |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical/OG/JSON-LD base URL | `https://www.creocasa.net` |
 
-## Learn More
+Set `NEXT_PUBLIC_SITE_URL` to the production domain before deploying so canonical
+links and Open Graph / structured-data image paths resolve to the live site.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/                    routes (App Router)
+    page.tsx              home (cinematic)
+    immobili/             catalogue (URL-filtered), [slug] detail, mappa
+    vendi/ cerca-casa/    lead forms (valuation, buyer request)
+    calcola-mutuo/        mortgage tool
+    servizi/ chi-siamo/ contatti/ lavora-con-noi/
+    zone/[comune]/        per-town SEO pages
+    preferiti/            saved listings (localStorage, no login)
+    privacy/ cookie-policy/
+    sitemap.ts robots.ts not-found.tsx
+  components/
+    marketing/  site/  property/  listing/  map/  forms/  motion/  providers/
+  lib/
+    data.ts               repository-style data access over the JSON
+    agency.ts             single source of truth for agency facts
+    types.ts format.ts favorites.ts form.ts utils.ts
+  data/
+    properties.json       catalogue (48 available of 74 scraped)
+    cities.json           geocoded municipalities
+public/
+  property-images/<slug>/ optimised listing photos
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Data model
 
-## Deploy on Vercel
+`lib/data.ts` exposes the catalogue through pure functions
+(`getAvailable`, `getBySlug`, `filterProperties`, `getSimilar`, `getCitiesWithCount`,
+`parseFilters`, …). Sold and rented listings are filtered out of the public site by
+`getAvailable()` and never rendered. Swapping the JSON for a database means
+reimplementing these functions; the pages stay unchanged.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notable conventions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Animation engines never overlap** on the same element: GSAP for scroll, Motion for
+  UI state, Lenis for smooth scroll. See DESIGN.md.
+- **Italian UI copy, English code and comments.**
+- Forms validate with Zod 4; the resolver brand mismatch with
+  `@hookform/resolvers@5` is bridged once in `lib/form.ts`.
+- Maps use the keyless Google Maps embed (`components/map/GoogleMap`) — no API key.
+
+## Before go-live
+
+- Replace placeholder testimonials in `lib/agency.ts` with verbatim Google reviews.
+- Set `NEXT_PUBLIC_SITE_URL`.
+- Have the privacy and cookie policies reviewed.
+- Refresh `data/properties.json` from the current catalogue.
