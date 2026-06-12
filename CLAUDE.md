@@ -1,19 +1,22 @@
 # CLAUDE.md — working notes for this repo
 
 Read **PRODUCT.md** (what/why) and **DESIGN.md** (how it looks/moves) first. This file
-is the operational cheat-sheet.
+is the operational cheat-sheet. For the backend see **BACKEND.md** (overview) and
+**SANITY-SETUP.md** (full Sanity CMS integration). Dev tooling/skills are in **SKILLS.md**.
 
 ## What this is
 
 Marketing + lead-gen site for the Creocasa real estate agency. Next.js 15 App Router,
-TypeScript (strict), Tailwind v4, GSAP/ScrollTrigger, Lenis, Motion. Static data, no
-backend, no auth.
+TypeScript (strict), Tailwind v4, GSAP/ScrollTrigger, Lenis, Motion, anime.js. Type is
+**Montserrat** (display) + **Verdana** (body). Static JSON data today, with a documented
+Sanity path (SANITY-SETUP.md) that swaps only `lib/data.ts`. No auth.
 
 ## Hard rules (do not break)
 
 1. **Animation engine separation.** GSAP/ScrollTrigger = scroll effects only.
-   Motion (`motion/react`) = UI state only. Lenis = smooth scroll. Never animate the
-   same element with two engines. Never animate layout properties.
+   Motion (`motion/react`) = UI state only. Lenis = smooth scroll. anime.js = the two
+   decorative home loops (hero "Scorri" cue, CtaBanner breathing glow). Never animate
+   the same element with two engines. Never animate layout properties.
 2. **Respect `prefers-reduced-motion`** in any new motion (Lenis, reveals, transitions
    already do).
 3. **Sold/rented listings are never public.** Always read the catalogue through
@@ -35,6 +38,10 @@ backend, no auth.
   `<GoldRule>` / `<CountUp>`.
 - Map → `components/map/GoogleMap` (keyless Google Maps embed). Pass `lat`/`lng`;
   it renders a server-side iframe, no client JS or API key needed.
+- Decorative anime.js loop → `components/motion/HeroScrollCue` / `BreathingGlow` (client,
+  reduced-motion guarded). New marketing animations follow these.
+- Navbar is a floating `.liquid-glass` pill (`components/site/Navbar`); the mobile
+  full-screen menu is a sibling `<nav>` — keep the pill at `relative z-50` above it.
 
 ## Gotchas
 
@@ -47,6 +54,12 @@ backend, no auth.
   `@next/eslint-plugin-next` to 15.5.19 to match `eslint-config-next`.
 - `<html>` carries `suppressHydrationWarning` because an inline script adds `has-js`
   before hydration — keep it.
+- Muted text (`--color-mist`, `--color-paper-dim`) was lifted so all text meets WCAG AA
+  on the dark bg — don't darken it back below ~4.5:1.
+- Mobile menu z-index: the nav pill must stay above the full-screen overlay (a positioned
+  sibling), else the close (X) becomes unclickable.
+- Testimonials are the real Google reviews in `lib/agency.ts` (`TESTIMONIALS`); when
+  Sanity is wired they come from there with this array as fallback.
 
 ## Verify before declaring done
 
