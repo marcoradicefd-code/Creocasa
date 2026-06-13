@@ -8,8 +8,24 @@ is the operational cheat-sheet. For the backend see **BACKEND.md** (overview) an
 
 Marketing + lead-gen site for the Creocasa real estate agency. Next.js 15 App Router,
 TypeScript (strict), Tailwind v4, GSAP/ScrollTrigger, Lenis, Motion, anime.js. Type is
-**Montserrat** (display) + **Verdana** (body). Static JSON data today, with a documented
-Sanity path (SANITY-SETUP.md) that swaps only `lib/data.ts`. No auth.
+**Montserrat** (display) + **Verdana** (body). No auth (site); the CMS is the only login.
+
+**Data: Sanity CMS, wired and live** (74 immobili + 6 recensioni migrated). All reads go
+through `src/lib/data.ts` (async), which queries Sanity and **falls back to the bundled
+JSON** when Sanity is empty/unreachable — so the site never breaks. The sold/rented
+invariant is enforced in GROQ (`status == "available"`), not just in app code. See
+**SANITY-SETUP.md** and **STATUS.md** (what's done / what's left).
+
+Key Sanity facts:
+- The site reads documents with a **server-only read token** `SANITY_API_READ_TOKEN`
+  (this project needs a token to read docs via the API even on a public dataset; assets
+  stay public on the CDN). NEVER prefix any token with `NEXT_PUBLIC_`.
+- **React is 19.2.x** (required by `sanity@6` — `useEffectEvent`). Don't downgrade to 19.1.
+- Studio: run standalone with `npx sanity dev` (port 3333) or `npx sanity deploy`. The
+  embedded `/studio` route is stashed in `.studio-route-pending/` (Turbopack panics on the
+  `sanity` bundle; re-enable with a webpack build if needed).
+- Migration: `node --env-file=.env.local scripts/migrate-to-sanity.mjs` (idempotent;
+  needs `SANITY_API_WRITE_TOKEN`, which is for migration only — remove it after).
 
 ## Hard rules (do not break)
 
