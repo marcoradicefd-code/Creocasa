@@ -28,8 +28,8 @@ const POINTS = [
   },
 ];
 
-export default function SellPage() {
-  const sold = getSoldCount();
+export default async function SellPage() {
+  const sold = await getSoldCount();
   return (
     <div className="pt-24 md:pt-28">
       <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">

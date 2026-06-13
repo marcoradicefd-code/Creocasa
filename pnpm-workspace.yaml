@@ -1,0 +1,7 @@
+# pnpm 11 reads build/approval settings from here (no longer from the "pnpm" field
+# in package.json). Approving these native build scripts clears the
+# ERR_PNPM_IGNORED_BUILDS abort that otherwise breaks `pnpm dev` / `pnpm build`.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

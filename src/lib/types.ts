@@ -38,7 +38,7 @@ export interface PropertyFilters {
   minRooms?: number;
   minBaths?: number;
   minSqm?: number;
-  energy?: string;
+  energy?: EnergyClass;
 }
 
 export type SortKey =

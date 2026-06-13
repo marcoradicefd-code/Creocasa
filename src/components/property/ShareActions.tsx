@@ -21,7 +21,7 @@ export function ShareActions({ title, url }: { title: string; url: string }) {
     "flex h-11 items-center gap-2 rounded-full border hairline px-4 text-xs text-paper-dim transition-colors hover:border-gold hover:text-gold";
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2 print-hide">
       <a
         href={waLink(`${title} ${url}`)}
         target="_blank"

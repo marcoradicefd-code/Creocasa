@@ -4,10 +4,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zResolver } from "@/lib/form";
-import { motion } from "motion/react";
-import { Check } from "lucide-react";
-import { AGENCY, waLink } from "@/lib/agency";
 import { Field, GdprField, Honeypot, inputCls } from "./Fields";
+import { FormSuccess } from "./FormSuccess";
 
 const schema = z.object({
   name: z.string().min(2, "Inserisci il tuo nome"),
@@ -57,41 +55,15 @@ export function CareersForm() {
 
   if (sent) {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-        className="rounded-2xl border border-gold/30 bg-surface p-8 text-center"
-      >
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
-          <Check className="h-7 w-7" aria-hidden />
-        </span>
-        <h2 className="mt-6 font-display text-2xl font-semibold text-paper">
-          Candidatura pronta
-        </h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-mist">
-          Invia la tua candidatura. Per allegare il curriculum, scegli l&apos;email:
-          potrai aggiungere il file prima di inviare.
-        </p>
-        <div className="mx-auto mt-7 flex max-w-sm flex-col gap-2.5">
-          <a
-            href={`mailto:${AGENCY.email}?subject=${encodeURIComponent(
-              "Candidatura · Lavora con noi",
-            )}&body=${encodeURIComponent(summary(sent))}`}
-            className="rounded-full bg-gold py-3.5 text-sm font-medium text-ink transition-colors hover:bg-gold-bright"
-          >
-            Invia via email (allega il CV)
-          </a>
-          <a
-            href={waLink(summary(sent))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border hairline py-3.5 text-sm text-paper transition-colors hover:border-gold hover:text-gold"
-          >
-            Scrivici su WhatsApp
-          </a>
-        </div>
-      </motion.div>
+      <FormSuccess
+        title="Candidatura pronta"
+        message="Invia la tua candidatura. Per allegare il curriculum, scegli l'email: potrai aggiungere il file prima di inviare."
+        summary={summary(sent)}
+        mailSubject="Candidatura · Lavora con noi"
+        primary="email"
+        mailLabel="Invia via email (allega il CV)"
+        waLabel="Scrivici su WhatsApp"
+      />
     );
   }
 

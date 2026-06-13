@@ -21,8 +21,8 @@ export default async function ListingPage({
 }) {
   const sp = await searchParams;
   const { filters, sort } = parseFilters(sp);
-  const results = filterProperties(filters, sort);
-  const cities = getCitiesWithCount().map((c) => ({
+  const results = await filterProperties(filters, sort);
+  const cities = (await getCitiesWithCount()).map((c) => ({
     city: c.city,
     slug: citySlug(c.city),
     count: c.count,

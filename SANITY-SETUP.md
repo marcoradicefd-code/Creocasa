@@ -360,6 +360,21 @@ export default function StudioPage() {
 
 > Il pannello sarà su `http://localhost:3000/studio` (e `tuodominio/studio` in produzione).
 
+> ⚠️ **Prerequisito versioni (verificato giugno 2026):** `sanity@6` richiede **`react ^19.2.2`**
+> (`useEffectEvent`), ma il progetto è su `react 19.1.0`. Con React 19.1 la rotta `/studio`
+> **non compila** (webpack: `useEffectEvent` non esportato; turbopack: panic di codegen sul
+> modulo `sanity`). Per attivarla:
+> 1. `pnpm add react@^19.2.2 react-dom@^19.2.2` (e allinea `@types/react`/`@types/react-dom`).
+> 2. Il build dello Studio è instabile con Turbopack: usa **webpack** per la build
+>    (`next build` senza `--turbopack`) oppure verifica caso per caso.
+>
+> Lo Studio embedded **non è obbligatorio**: in alternativa usa lo Studio ospitato di Sanity
+> (`sanity.io/manage`) o standalone (`npx sanity dev` / `npx sanity deploy`). Il data layer
+> (sezioni 6–8) funziona comunque, con fallback al JSON.
+> In questo repo il file della rotta è stato lasciato pronto in `.studio-route-pending/`
+> (fuori da `app/`, così non rompe il build): spostalo in `src/app/studio/[[...tool]]/`
+> dopo l'upgrade di React.
+
 ---
 
 ## 6. Client, query e immagini
@@ -391,9 +406,11 @@ export const client = createClient({
 ```ts
 import { defineQuery } from "next-sanity";
 
-// Tutti gli immobili, già proiettati nella forma usata dal sito.
-export const PROPERTIES_QUERY = defineQuery(`
-  *[_type == "property"] | order(featured desc, _createdAt desc){
+// SOLO immobili disponibili. L'invariante "venduti/affittati mai pubblici" è spinta
+// nel GROQ: i documenti sold/rented (indirizzo, prezzo, foto) non lasciano mai Sanity
+// per le pagine pubbliche, invece di affidarsi a un .filter() lato app.
+export const AVAILABLE_PROPERTIES_QUERY = defineQuery(`
+  *[_type == "property" && status == "available"] | order(featured desc, _createdAt desc){
     code,
     "slug": slug.current,
     title,
@@ -419,6 +436,11 @@ export const PROPERTIES_QUERY = defineQuery(`
     "images": images[].asset->url,
     featured
   }
+`);
+
+// Solo il CONTEGGIO dei venduti/affittati (per la stat in home): nessun dato sensibile esce.
+export const SOLD_COUNT_QUERY = defineQuery(`
+  count(*[_type == "property" && status != "available"])
 `);
 
 export const TESTIMONIALS_QUERY = defineQuery(`
@@ -458,7 +480,7 @@ import raw from "@/data/properties.json";
 import rawCities from "@/data/cities.json";
 import type { Property, PropertyFilters, SortKey } from "./types";
 import { client, hasSanity } from "@/sanity/lib/client";
-import { PROPERTIES_QUERY } from "@/sanity/lib/queries";
+import { AVAILABLE_PROPERTIES_QUERY, SOLD_COUNT_QUERY } from "@/sanity/lib/queries";
 
 export const CITIES = rawCities as Record<
   string,
@@ -498,21 +520,23 @@ function normalize(r: Row): Property {
   };
 }
 
-const loadAll = cache(async (): Promise<Property[]> => {
+// Carica SOLO gli immobili disponibili. Il filtro status è nel GROQ: i venduti/affittati
+// non vengono mai trasferiti da Sanity. Fallback al JSON locale, filtrato allo stesso modo.
+const loadAvailable = cache(async (): Promise<Property[]> => {
   if (hasSanity) {
     try {
-      const docs = await client.fetch<Row[]>(PROPERTIES_QUERY);
-      if (docs && docs.length) return docs.map(normalize);
+      const docs = await client.fetch<Row[]>(AVAILABLE_PROPERTIES_QUERY);
+      if (docs) return docs.map(normalize);
     } catch (err) {
       console.error("[data] Sanity non raggiungibile, uso il JSON locale:", err);
     }
   }
-  return (raw as Row[]).map(normalize);
+  return (raw as Row[]).map(normalize).filter((p) => p.status === "available");
 });
 
-/** Catalogo pubblico: venduti/affittati non compaiono mai. */
+/** Catalogo pubblico: venduti/affittati non compaiono mai (filtrati a monte nel GROQ). */
 export async function getAvailable(): Promise<Property[]> {
-  return (await loadAll()).filter((p) => p.status === "available" && p.cover);
+  return (await loadAvailable()).filter((p) => p.cover && p.images.length > 0);
 }
 
 export async function getFeatured(): Promise<Property[]> {
@@ -523,8 +547,16 @@ export async function getBySlug(slug: string): Promise<Property | undefined> {
   return (await getAvailable()).find((p) => p.slug === slug);
 }
 
+/** Solo il conteggio dei venduti/affittati: nessun dato sensibile esce da Sanity. */
 export async function getSoldCount(): Promise<number> {
-  return (await loadAll()).filter((p) => p.status !== "available").length;
+  if (hasSanity) {
+    try {
+      return await client.fetch<number>(SOLD_COUNT_QUERY);
+    } catch (err) {
+      console.error("[data] Sanity non raggiungibile per il conteggio venduti:", err);
+    }
+  }
+  return (raw as Row[]).map(normalize).filter((p) => p.status !== "available").length;
 }
 
 export async function getCitiesWithCount(): Promise<

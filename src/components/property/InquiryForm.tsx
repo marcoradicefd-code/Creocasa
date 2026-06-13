@@ -7,6 +7,7 @@ import { zResolver } from "@/lib/form";
 import { AnimatePresence, motion } from "motion/react";
 import { Check } from "lucide-react";
 import { AGENCY, waLink } from "@/lib/agency";
+import { EASE_OUT_STRONG } from "@/lib/utils";
 import { Field, GdprField, Honeypot, inputCls } from "@/components/forms/Fields";
 
 const schema = z.object({
@@ -74,7 +75,7 @@ export function InquiryForm({
             key="ok"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 0.25, ease: EASE_OUT_STRONG }}
             className="mt-5"
           >
             <p className="flex items-center gap-2 text-sm text-ok">

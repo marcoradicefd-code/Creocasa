@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { SlidersHorizontal, X, Search } from "lucide-react";
 import { TYPE_LABEL } from "@/lib/format";
-import { cn } from "@/lib/utils";
+import { cn, EASE_OUT_STRONG } from "@/lib/utils";
 
 const PRICE_STEPS = [50000, 100000, 150000, 200000, 250000, 300000, 400000, 500000, 650000];
 
@@ -227,7 +227,7 @@ export function FilterBar({
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.15, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: 0.15, ease: EASE_OUT_STRONG }}
               onClick={() => setParams({ [f.key]: null })}
               className="flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs text-gold transition-colors hover:bg-gold/20"
             >

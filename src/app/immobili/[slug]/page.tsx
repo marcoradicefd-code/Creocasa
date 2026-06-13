@@ -14,8 +14,8 @@ import { FavoriteButton } from "@/components/property/FavoriteButton";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { GoogleMap } from "@/components/map/GoogleMap";
 
-export function generateStaticParams() {
-  return getAvailable().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getAvailable()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -24,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const p = getBySlug(slug);
+  const p = await getBySlug(slug);
   if (!p) return { title: "Immobile non trovato" };
 
   const description =
@@ -59,11 +59,11 @@ export default async function PropertyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const p = getBySlug(slug);
+  const p = await getBySlug(slug);
   if (!p) notFound();
 
   const url = `${SITE_URL}/immobili/${p.slug}`;
-  const similar = getSimilar(p, 3);
+  const similar = await getSimilar(p, 3);
 
   const specs: { label: string; value: string }[] = [
     { label: "Tipologia", value: TYPE_LABEL[p.type] },
@@ -84,7 +84,11 @@ export default async function PropertyPage({
     name: p.title,
     description: p.description ?? undefined,
     url,
-    image: p.cover ? `${SITE_URL}${p.cover}` : undefined,
+    image: p.cover
+      ? p.cover.startsWith("http")
+        ? p.cover
+        : `${SITE_URL}${p.cover}`
+      : undefined,
     numberOfRooms: p.rooms ?? undefined,
     floorSize: p.surfaceSqm
       ? { "@type": "QuantitativeValue", value: p.surfaceSqm, unitCode: "MTK" }

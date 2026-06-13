@@ -1,34 +1,97 @@
+import { cache } from "react";
 import raw from "@/data/properties.json";
 import rawCities from "@/data/cities.json";
-import type { Property, PropertyFilters, SortKey } from "./types";
+import type { EnergyClass, Property, PropertyFilters, SortKey } from "./types";
+import { client, hasSanity } from "@/sanity/lib/client";
+import { AVAILABLE_PROPERTIES_QUERY, SOLD_COUNT_QUERY } from "@/sanity/lib/queries";
 
-const ALL = raw as Property[];
+const ENERGY_CLASSES: readonly EnergyClass[] = [
+  "A4", "A3", "A2", "A1", "A", "B", "C", "D", "E", "F", "G",
+];
 
 export const CITIES = rawCities as Record<
   string,
   { lat: number; lng: number; province: string }
 >;
 
-/** Public catalogue: sold/rented listings never reach the public site. */
-export function getAvailable(): Property[] {
-  return ALL.filter((p) => p.status === "available" && p.cover);
+type Row = Partial<Property> & { images?: (string | null)[] | null };
+
+/** Normalize a row (Sanity or JSON) into Property with safe defaults. */
+function normalize(r: Row): Property {
+  const images = (r.images ?? []).filter((x): x is string => Boolean(x));
+  return {
+    code: r.code ?? null,
+    slug: r.slug ?? "",
+    title: r.title ?? "",
+    shortTitle: r.shortTitle ?? r.title ?? "",
+    city: r.city ?? "",
+    province: r.province ?? "",
+    type: (r.type ?? "apartment") as Property["type"],
+    contract: (r.contract ?? "sale") as Property["contract"],
+    status: (r.status ?? "available") as Property["status"],
+    price: r.price ?? null,
+    surfaceSqm: r.surfaceSqm ?? null,
+    gardenSqm: r.gardenSqm ?? null,
+    rooms: r.rooms ?? null,
+    baths: r.baths ?? null,
+    pricePerSqm: r.pricePerSqm ?? null,
+    availability: r.availability ?? null,
+    energyClass: (r.energyClass ?? null) as Property["energyClass"],
+    energyKwh: r.energyKwh ?? null,
+    description: r.description ?? null,
+    lat: r.lat ?? null,
+    lng: r.lng ?? null,
+    cover: r.cover ?? images[0] ?? null,
+    images,
+    featured: Boolean(r.featured),
+  };
 }
 
-export function getFeatured(): Property[] {
-  return getAvailable().filter((p) => p.featured);
+/** Load ONLY available listings (status filter is in the GROQ — sold/rented never
+ * leave Sanity). Falls back to the bundled JSON, filtered the same way. */
+const loadAvailable = cache(async (): Promise<Property[]> => {
+  if (hasSanity) {
+    try {
+      const docs = await client.fetch<Row[]>(AVAILABLE_PROPERTIES_QUERY);
+      if (docs) return docs.map(normalize);
+    } catch (err) {
+      console.error("[data] Sanity non raggiungibile, uso il JSON locale:", err);
+    }
+  }
+  return (raw as Row[]).map(normalize).filter((p) => p.status === "available");
+});
+
+/** Public catalogue: sold/rented never reach the site (filtered in GROQ).
+ * Require a cover + at least one image — every consumer (Gallery, lightbox) assumes it. */
+export async function getAvailable(): Promise<Property[]> {
+  return (await loadAvailable()).filter((p) => p.cover && p.images.length > 0);
 }
 
-export function getBySlug(slug: string): Property | undefined {
-  return getAvailable().find((p) => p.slug === slug);
+export async function getFeatured(): Promise<Property[]> {
+  return (await getAvailable()).filter((p) => p.featured);
 }
 
-export function getSoldCount(): number {
-  return ALL.filter((p) => p.status !== "available").length;
+export async function getBySlug(slug: string): Promise<Property | undefined> {
+  return (await getAvailable()).find((p) => p.slug === slug);
 }
 
-export function getCitiesWithCount(): { city: string; province: string; count: number }[] {
+/** Only the count of sold/rented (home stat): no sensitive data leaves Sanity. */
+export async function getSoldCount(): Promise<number> {
+  if (hasSanity) {
+    try {
+      return await client.fetch<number>(SOLD_COUNT_QUERY);
+    } catch (err) {
+      console.error("[data] Sanity non raggiungibile per il conteggio venduti:", err);
+    }
+  }
+  return (raw as Row[]).map(normalize).filter((p) => p.status !== "available").length;
+}
+
+export async function getCitiesWithCount(): Promise<
+  { city: string; province: string; count: number }[]
+> {
   const counts = new Map<string, number>();
-  for (const p of getAvailable()) {
+  for (const p of await getAvailable()) {
     counts.set(p.city, (counts.get(p.city) ?? 0) + 1);
   }
   return [...counts.entries()]
@@ -53,11 +116,11 @@ export function cityFromSlug(slug: string): string | undefined {
   return Object.keys(CITIES).find((c) => citySlug(c) === slug);
 }
 
-export function filterProperties(
+export async function filterProperties(
   filters: PropertyFilters,
   sort: SortKey = "recent",
-): Property[] {
-  let list = getAvailable();
+): Promise<Property[]> {
+  let list = await getAvailable();
 
   if (filters.q) {
     const q = filters.q.toLowerCase();
@@ -103,15 +166,18 @@ export function filterProperties(
   return list;
 }
 
-/** Same city or same type, price within ±25%. */
-export function getSimilar(p: Property, limit = 3): Property[] {
-  const candidates = getAvailable().filter((x) => x.slug !== p.slug);
+/** Same city or same type; price (±25%) only refines a match, never qualifies alone. */
+export async function getSimilar(p: Property, limit = 3): Promise<Property[]> {
+  const candidates = (await getAvailable()).filter((x) => x.slug !== p.slug);
   const scored = candidates
     .map((x) => {
+      const sameCity = x.city === p.city;
+      const sameType = x.type === p.type;
       let score = 0;
-      if (x.city === p.city) score += 3;
-      if (x.type === p.type) score += 2;
+      if (sameCity) score += 3;
+      if (sameType) score += 2;
       if (
+        (sameCity || sameType) &&
         p.price &&
         x.price &&
         Math.abs(x.price - p.price) / p.price <= 0.25
@@ -138,6 +204,7 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
     return Number.isFinite(num) && num > 0 ? num : undefined;
   };
   const type = s("tipo");
+  const energyRaw = s("classe");
   const sortRaw = s("ordina");
   const sort: SortKey = (
     ["recent", "price_asc", "price_desc", "sqm_desc", "sqm_price"] as const
@@ -160,7 +227,9 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
       minRooms: n("camere"),
       minBaths: n("bagni"),
       minSqm: n("mq_min"),
-      energy: s("classe"),
+      energy: ENERGY_CLASSES.includes(energyRaw as EnergyClass)
+        ? (energyRaw as EnergyClass)
+        : undefined,
     },
     sort,
   };

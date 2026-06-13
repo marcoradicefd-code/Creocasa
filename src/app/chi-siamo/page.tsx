@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     "Creocasa è un gruppo immobiliare attivo a Solaro dal 1988. Conosciamo ogni strada della Brianza Ovest e mettiamo al centro le esigenze di chi compra e vende casa.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
   const years = new Date().getFullYear() - AGENCY.foundedYear;
-  const active = getAvailable().length;
-  const sold = getSoldCount();
+  const active = (await getAvailable()).length;
+  const sold = await getSoldCount();
 
   const facts = [
     { value: `${years}`, label: "anni di esperienza" },

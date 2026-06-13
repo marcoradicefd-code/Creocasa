@@ -49,7 +49,7 @@ export function GdprField({
         <input
           type="checkbox"
           {...registration}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-[#c9a468]"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-gold"
         />
         <span>
           Ho letto la{" "}

@@ -15,14 +15,14 @@ import { GoldRule } from "@/components/motion/Reveal";
 import { CtaBanner } from "@/components/marketing/CtaBanner";
 import { SITE_URL } from "@/lib/agency";
 
-export function generateStaticParams() {
-  return getCitiesWithCount().map((c) => ({ comune: citySlug(c.city) }));
+export async function generateStaticParams() {
+  return (await getCitiesWithCount()).map((c) => ({ comune: citySlug(c.city) }));
 }
 
-function resolve(slug: string) {
+async function resolve(slug: string) {
   const city = cityFromSlug(slug);
   if (!city) return null;
-  const list = getAvailable().filter((p) => p.city === city);
+  const list = (await getAvailable()).filter((p) => p.city === city);
   if (!list.length) return null;
   return { city, list, province: CITIES[city]?.province ?? "MI" };
 }
@@ -33,7 +33,7 @@ export async function generateMetadata({
   params: Promise<{ comune: string }>;
 }): Promise<Metadata> {
   const { comune } = await params;
-  const data = resolve(comune);
+  const data = await resolve(comune);
   if (!data) return { title: "Zona non trovata" };
   return {
     title: `Case in vendita a ${data.city}`,
@@ -48,14 +48,14 @@ export default async function ZonePage({
   params: Promise<{ comune: string }>;
 }) {
   const { comune } = await params;
-  const data = resolve(comune);
+  const data = await resolve(comune);
   if (!data) notFound();
 
   const { city, list, province } = data;
   const prices = list.map((p) => p.price).filter((p): p is number => p !== null);
   const minPrice = prices.length ? Math.min(...prices) : null;
 
-  const otherZones = getCitiesWithCount()
+  const otherZones = (await getCitiesWithCount())
     .filter((c) => c.city !== city)
     .slice(0, 6);
 

@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function FavoritesPage() {
-  const properties = getAvailable();
+export default async function FavoritesPage() {
+  const properties = await getAvailable();
   return (
     <div className="pt-24 md:pt-28">
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8">

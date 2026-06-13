@@ -7,7 +7,7 @@ import { BedDouble, Bath, Ruler, ArrowRight } from "lucide-react";
 import type { Property } from "@/lib/types";
 import { formatPrice, TYPE_LABEL } from "@/lib/format";
 import { FavoriteButton } from "./FavoriteButton";
-import { cn } from "@/lib/utils";
+import { cn, EASE_OUT_STRONG } from "@/lib/utils";
 
 export function PropertyCard({
   property,
@@ -24,7 +24,7 @@ export function PropertyCard({
   return (
     <motion.article
       whileHover={{ y: -4 }}
-      transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+      transition={{ duration: 0.2, ease: EASE_OUT_STRONG }}
       className={cn("group relative", className)}
     >
       <Link

@@ -15,8 +15,10 @@ import {
   Store,
   Castle,
 } from "lucide-react";
-import { AGENCY, waLink } from "@/lib/agency";
+import { AGENCY } from "@/lib/agency";
+import { EASE_OUT_STRONG } from "@/lib/utils";
 import { Field, GdprField, Honeypot, inputCls } from "./Fields";
+import { FormSuccess } from "./FormSuccess";
 
 const schema = z.object({
   propertyType: z.enum(["appartamento", "villa", "indipendente", "terreno", "commerciale"], {
@@ -73,7 +75,7 @@ const TYPE_LABELS = Object.fromEntries(TYPES.map((t) => [t.value, t.label]));
 const COND_LABELS = Object.fromEntries(CONDITIONS.map((c) => [c.value, c.label]));
 const TIMING_LABELS = Object.fromEntries(TIMINGS.map((t) => [t.value, t.label]));
 
-const ease: [number, number, number, number] = [0.23, 1, 0.32, 1];
+const ease = EASE_OUT_STRONG;
 
 export function ValuationForm() {
   const [step, setStep] = useState(0);
@@ -127,44 +129,14 @@ export function ValuationForm() {
 
   if (sent) {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease }}
-        className="rounded-2xl border border-gold/30 bg-surface p-8 text-center md:p-12"
-      >
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
-          <Check className="h-7 w-7" aria-hidden />
-        </span>
-        <h2 className="mt-6 font-display text-3xl font-semibold text-paper">
-          Richiesta pronta
-        </h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-mist">
-          Abbiamo raccolto i dati del tuo immobile. Inviali con un tocco: ti
-          ricontattiamo per fissare il sopralluogo e la valutazione gratuita.
-        </p>
-        <div className="mx-auto mt-7 flex max-w-sm flex-col gap-2.5">
-          <a
-            href={waLink(summary(sent))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-gold py-3.5 text-sm font-medium text-ink transition-colors hover:bg-gold-bright"
-          >
-            Invia su WhatsApp
-          </a>
-          <a
-            href={`mailto:${AGENCY.email}?subject=${encodeURIComponent(
-              "Richiesta di valutazione",
-            )}&body=${encodeURIComponent(summary(sent))}`}
-            className="rounded-full border hairline py-3.5 text-sm text-paper transition-colors hover:border-gold hover:text-gold"
-          >
-            Invia via email
-          </a>
-          <p className="mt-2 text-xs text-mist">
-            Preferisci parlarne? Chiama il {AGENCY.mobile}.
-          </p>
-        </div>
-      </motion.div>
+      <FormSuccess
+        large
+        title="Richiesta pronta"
+        message="Abbiamo raccolto i dati del tuo immobile. Inviali con un tocco: ti ricontattiamo per fissare il sopralluogo e la valutazione gratuita."
+        summary={summary(sent)}
+        mailSubject="Richiesta di valutazione"
+        phoneNote={`Preferisci parlarne? Chiama il ${AGENCY.mobile}.`}
+      />
     );
   }
 

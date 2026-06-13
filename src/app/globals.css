@@ -17,7 +17,7 @@
   --color-gold-deep: oklch(0.58 0.08 75);
   --color-ok: oklch(0.66 0.12 160);              /* badge disponibile */
   --color-warn: oklch(0.75 0.14 75);             /* badge trattativa */
-  --color-danger: oklch(0.58 0.16 25);           /* badge venduto */
+  --color-danger: oklch(0.68 0.15 25);           /* error text + badge venduto; AA on ink/surface */
 
   --font-sans: Verdana, Geneva, "DejaVu Sans", Tahoma, sans-serif;
   --font-display: var(--font-montserrat);
@@ -187,4 +187,58 @@ html.has-js .gs-reveal {
   color: var(--color-gold);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Print / "Save as PDF": the on-screen UI is dark, so on paper we flip to
+   dark-on-white and drop site chrome — otherwise the light text tokens
+   (paper / gold) print near-invisible and nav/footer waste the page. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #14171f !important;
+  }
+  /* Drop site chrome and non-document controls (navbar/footer/FAB/share carry
+     .print-hide). Note: do NOT blanket-hide <header>/<footer> — the detail page
+     uses a semantic <header> for the title/price block. */
+  .print-hide {
+    display: none !important;
+  }
+  /* Force legible body text (paper/mist tokens vanish on white paper) */
+  body :where(h1, h2, h3, h4, h5, h6, p, li, span, a, dt, dd, strong, em, time, address, label) {
+    color: #14171f !important;
+  }
+  /* Keep brand accents, darkened to meet contrast on white */
+  .eyebrow,
+  .text-gold,
+  [class*="text-gold"],
+  .legal a {
+    color: #8a6516 !important;
+  }
+  /* Flatten dark surfaces so cards read on paper. Scope to the exact token
+     classes — NOT [class*=...] — so opacity variants (bg-ink/55 scrims) and
+     brand accents (border-gold) keep their intended look in print. */
+  .bg-ink,
+  .bg-ink-deep,
+  .bg-surface,
+  .bg-elevated {
+    background: #fff !important;
+  }
+  .hairline {
+    border-color: #dcdcdc !important;
+  }
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  img {
+    max-width: 100% !important;
+    break-inside: avoid;
+  }
+  @page {
+    margin: 1.4cm;
+  }
 }

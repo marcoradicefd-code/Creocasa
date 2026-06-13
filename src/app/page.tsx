@@ -38,18 +38,18 @@ const orgJsonLd = {
   areaServed: CORE_ZONES.map((city) => ({ "@type": "City", name: city })),
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.9",
+    ratingValue: AGENCY.googleRating.replace(",", "."),
     reviewCount: TESTIMONIALS.length,
   },
 };
 
-export default function HomePage() {
-  const available = getAvailable();
-  const featured = getFeatured();
+export default async function HomePage() {
+  const available = await getAvailable();
+  const featured = await getFeatured();
   const heroProperty =
     featured.find((p) => p.slug.includes("misinto")) ?? featured[0] ?? available[0];
 
-  const counts = getCitiesWithCount();
+  const counts = await getCitiesWithCount();
   const zones: ZoneEntry[] = CORE_ZONES.map((city) => {
     const entry = counts.find((c) => c.city === city);
     const sample = available.find((p) => p.city === city);
@@ -70,7 +70,7 @@ export default function HomePage() {
         }}
       />
       <Hero property={heroProperty} />
-      <StatsStrip activeCount={available.length} soldCount={getSoldCount()} />
+      <StatsStrip activeCount={available.length} soldCount={await getSoldCount()} />
       <FeaturedProperties
         properties={[heroProperty, ...featured.filter((p) => p.slug !== heroProperty.slug)].slice(0, 5)}
       />

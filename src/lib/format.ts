@@ -7,7 +7,7 @@ const EUR = new Intl.NumberFormat("it-IT", {
 const NUM = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
 
 export function formatPrice(price: number | null): string {
-  if (!price) return "Prezzo su richiesta";
+  if (price == null) return "Prezzo su richiesta";
   return EUR.format(price);
 }
 
@@ -20,10 +20,4 @@ export const TYPE_LABEL: Record<string, string> = {
   villa: "Villa",
   commercial: "Commerciale",
   new_construction: "Nuova costruzione",
-};
-
-export const STATUS_LABEL: Record<string, string> = {
-  available: "Disponibile",
-  sold: "Venduto",
-  rented: "Affittato",
 };

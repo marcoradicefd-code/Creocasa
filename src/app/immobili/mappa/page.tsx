@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     "Esplora le case in vendita a Solaro e nella Brianza Ovest sul territorio. Apri la scheda di ogni immobile per vederne la posizione sulla mappa.",
 };
 
-export default function MapPage() {
-  const properties = getAvailable().filter((p) => p.lat && p.lng);
+export default async function MapPage() {
+  const properties = (await getAvailable()).filter((p) => p.lat && p.lng);
 
   return (
     <div className="pt-24 md:pt-28">

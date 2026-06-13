@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AGENCY } from "@/lib/agency";
+import { Logo } from "./Logo";
 
 const NAV = [
   { href: "/immobili", label: "Immobili in vendita" },
@@ -19,13 +20,13 @@ const AGENZIA = [
 
 export function Footer() {
   return (
-    <footer className="border-t hairline bg-ink-deep">
+    <footer className="print-hide border-t hairline bg-ink-deep">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-8 md:py-20">
         <div>
-          <p className="font-display text-3xl font-semibold text-paper">
-            Creo<span className="text-gold">casa</span>
-          </p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-mist">
+          <Link href="/" aria-label="Creocasa, home" className="inline-flex">
+            <Logo alt="" imgClassName="h-9 w-auto" />
+          </Link>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">
             Agenzia immobiliare a Solaro dal 1988. Compravendite e locazioni a
             Solaro, Saronno, Limbiate, Ceriano Laghetto, Cogliate, Cesate e
             Caronno Pertusella.

@@ -24,7 +24,7 @@ export function MortgageCalc({ price }: { price?: number | null }) {
   const payment = monthlyPayment(principal, rate, years);
 
   const range =
-    "w-full accent-[#c9a468] h-1.5 cursor-pointer appearance-none rounded-full bg-line";
+    "w-full accent-gold h-1.5 cursor-pointer appearance-none rounded-full bg-line";
 
   return (
     <div className="rounded-2xl border hairline bg-surface p-6 md:p-7">

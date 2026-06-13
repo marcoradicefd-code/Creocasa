@@ -23,7 +23,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Scrivici su WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-ink shadow-card transition-transform duration-200 ease-out hover:scale-105 active:scale-95"
+      className="print-hide fixed bottom-5 right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-ink shadow-card transition-transform duration-200 ease-out hover:scale-105 active:scale-95"
       style={{ height: 52, width: 52 }}
     >
       <WhatsAppIcon className="h-7 w-7 text-white" />
