@@ -3,7 +3,12 @@ import raw from "@/data/properties.json";
 import rawCities from "@/data/cities.json";
 import type { EnergyClass, Property, PropertyFilters, SortKey } from "./types";
 import { client, hasSanity } from "@/sanity/lib/client";
-import { AVAILABLE_PROPERTIES_QUERY, SOLD_COUNT_QUERY } from "@/sanity/lib/queries";
+import {
+  AVAILABLE_PROPERTIES_QUERY,
+  SOLD_COUNT_QUERY,
+  TESTIMONIALS_QUERY,
+} from "@/sanity/lib/queries";
+import { TESTIMONIALS as FALLBACK_TESTIMONIALS } from "@/lib/agency";
 
 const ENERGY_CLASSES: readonly EnergyClass[] = [
   "A4", "A3", "A2", "A1", "A", "B", "C", "D", "E", "F", "G",
@@ -53,7 +58,9 @@ const loadAvailable = cache(async (): Promise<Property[]> => {
   if (hasSanity) {
     try {
       const docs = await client.fetch<Row[]>(AVAILABLE_PROPERTIES_QUERY);
-      if (docs) return docs.map(normalize);
+      // Use Sanity only if it actually returned listings; an empty result (e.g. before
+      // migration) falls through to the JSON so the site is never blank during setup.
+      if (docs && docs.length) return docs.map(normalize);
     } catch (err) {
       console.error("[data] Sanity non raggiungibile, uso il JSON locale:", err);
     }
@@ -234,3 +241,28 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
     sort,
   };
 }
+
+/** Testimonials from Sanity, with the real Google reviews in agency.ts as fallback. */
+export const getTestimonials = cache(async () => {
+  if (hasSanity) {
+    try {
+      const docs = await client.fetch<
+        { quote: string; name: string; source: string | null }[]
+      >(TESTIMONIALS_QUERY);
+      if (docs && docs.length) {
+        return docs.map((d) => ({
+          quote: d.quote,
+          name: d.name,
+          source: d.source ?? "Recensione Google",
+        }));
+      }
+    } catch (err) {
+      console.error("[data] recensioni Sanity non raggiungibili, uso il fallback:", err);
+    }
+  }
+  return FALLBACK_TESTIMONIALS.map((t) => ({
+    quote: t.quote,
+    name: t.name,
+    source: t.source,
+  }));
+});

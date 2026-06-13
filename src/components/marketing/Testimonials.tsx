@@ -1,9 +1,11 @@
 import { Star } from "lucide-react";
-import { TESTIMONIALS, AGENCY } from "@/lib/agency";
+import { AGENCY } from "@/lib/agency";
+import { getTestimonials } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-export function Testimonials() {
+export async function Testimonials() {
+  const items = await getTestimonials();
   return (
     <section className="border-y hairline bg-ink-deep">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
@@ -18,7 +20,7 @@ export function Testimonials() {
         />
 
         <Reveal className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
-          {TESTIMONIALS.map((t) => (
+          {items.map((t) => (
             <figure
               key={t.name}
               className="gs-reveal flex flex-col rounded-2xl border hairline bg-surface p-7 shadow-card"

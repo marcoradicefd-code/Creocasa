@@ -71,6 +71,11 @@ NEXT_PUBLIC_SANITY_PROJECT_ID="il-tuo-project-id"
 NEXT_PUBLIC_SANITY_DATASET="production"
 NEXT_PUBLIC_SANITY_API_VERSION="2026-02-01"
 
+# Read token (Viewer) — il SITO lo usa lato server per leggere i documenti.
+# Necessario: questo progetto richiede un token per leggere i documenti via API,
+# anche su dataset public. Server-only, mai NEXT_PUBLIC_.
+SANITY_API_READ_TOKEN="il-token-viewer"
+
 # Solo per lo script di migrazione (NON pubblico):
 SANITY_API_WRITE_TOKEN="il-token-editor"
 ```
@@ -390,14 +395,22 @@ export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2026-02-01";
 
-/** true solo quando Sanity è configurato: altrimenti il sito usa il JSON locale. */
-export const hasSanity = Boolean(projectId);
+// Read token (Viewer), SOLO lato server — mai NEXT_PUBLIC_. Questo progetto Sanity
+// richiede un token per leggere i DOCUMENTI via API anche su dataset public (gli
+// asset immagine restano pubblici sul CDN). Questo modulo è importato solo da
+// lib/data.ts (server), quindi il token non finisce mai nel bundle del browser.
+const readToken = process.env.SANITY_API_READ_TOKEN;
+
+/** true solo quando Sanity è configurato E c'è il read token: altrimenti JSON locale. */
+export const hasSanity = Boolean(projectId) && Boolean(readToken);
 
 export const client = createClient({
   projectId: projectId || "placeholder",
   dataset,
   apiVersion,
-  useCdn: true, // veloce; per i dati freschi al build usiamo useCdn:false dove serve
+  useCdn: false,
+  token: readToken,
+  perspective: "published",
 });
 ```
 

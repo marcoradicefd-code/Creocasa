@@ -10,10 +10,11 @@ import {
   getFeatured,
   getSoldCount,
   getCitiesWithCount,
+  getTestimonials,
 } from "@/lib/data";
-import { AGENCY, CORE_ZONES, SITE_URL, TESTIMONIALS } from "@/lib/agency";
+import { AGENCY, CORE_ZONES, SITE_URL } from "@/lib/agency";
 
-const orgJsonLd = {
+const orgJsonLd = (reviewCount: number) => ({
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
   name: AGENCY.name,
@@ -39,9 +40,9 @@ const orgJsonLd = {
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: AGENCY.googleRating.replace(",", "."),
-    reviewCount: TESTIMONIALS.length,
+    reviewCount,
   },
-};
+});
 
 export default async function HomePage() {
   const available = await getAvailable();
@@ -50,6 +51,7 @@ export default async function HomePage() {
     featured.find((p) => p.slug.includes("misinto")) ?? featured[0] ?? available[0];
 
   const counts = await getCitiesWithCount();
+  const reviews = await getTestimonials();
   const zones: ZoneEntry[] = CORE_ZONES.map((city) => {
     const entry = counts.find((c) => c.city === city);
     const sample = available.find((p) => p.city === city);
@@ -66,7 +68,7 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(orgJsonLd(reviews.length)).replace(/</g, "\\u003c"),
         }}
       />
       <Hero property={heroProperty} />
