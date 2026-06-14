@@ -1,0 +1,158 @@
+{
+  "appliedAt": "2026-06-14T12:50:38.596Z",
+  "projectId": "n6mgjsam",
+  "dataset": "production",
+  "count": 25,
+  "items": [
+    {
+      "slug": "2-locali-in-piccola-palazzina-con-basse-spese-di-gestione",
+      "_id": "property.2-locali-in-piccola-palazzina-con-basse-spese-di-gestione",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "3-locali-oltre-i-servizi-3",
+      "_id": "property.3-locali-oltre-i-servizi-3",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "8224",
+      "_id": "property.8224",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "duplex-su-due-piani-in-piccola-palazzina",
+      "_id": "property.duplex-su-due-piani-in-piccola-palazzina",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "in-unita-immobiliare-di-sole-tre-famiglie",
+      "_id": "property.in-unita-immobiliare-di-sole-tre-famiglie",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-2-locali-con-terrazzo-di-recente-costruzione",
+      "_id": "property.solaro-mi-2-locali-con-terrazzo-di-recente-costruzione",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-2-locali-oltre-i-servizi-con-due-ampi-terrazzi",
+      "_id": "property.solaro-mi-2-locali-oltre-i-servizi-con-due-ampi-terrazzi",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-3-locali-con-box-senza-spese-condominiali",
+      "_id": "property.solaro-mi-3-locali-con-box-senza-spese-condominiali",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-3-locali-con-cucina-abitabile-e-terrazzino",
+      "_id": "property.solaro-mi-3-locali-con-cucina-abitabile-e-terrazzino",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-3-locali-con-cucina-abitabile-servizi-e-box",
+      "_id": "property.solaro-mi-3-locali-con-cucina-abitabile-servizi-e-box",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-4-locali-con-cucina-abitabile-e-servizi",
+      "_id": "property.solaro-mi-4-locali-con-cucina-abitabile-e-servizi",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-indipendente-4-locali-oltre-i-doppi-servizi-vicinanze-stazione-saronno-sud",
+      "_id": "property.solaro-mi-indipendente-4-locali-oltre-i-doppi-servizi-vicinanze-stazione-saronno-sud",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-luminoso-appartamento-in-villa-bifamiliare",
+      "_id": "property.solaro-mi-luminoso-appartamento-in-villa-bifamiliare",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-trilocale-con-possibilita-di-acquisto-box-e-giardino-privato",
+      "_id": "property.solaro-mi-trilocale-con-possibilita-di-acquisto-box-e-giardino-privato",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-ultimo-piano-panoramico-2-locali-con-terrazzo",
+      "_id": "property.solaro-mi-ultimo-piano-panoramico-2-locali-con-terrazzo",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "solaro-mi-villa-bifamiliare-con-giardino-e-tre-box",
+      "_id": "property.solaro-mi-villa-bifamiliare-con-giardino-e-tre-box",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "3-locali-oltre-i-servizi-e-box-doppio-al-centro-del-paese",
+      "_id": "property.3-locali-oltre-i-servizi-e-box-doppio-al-centro-del-paese",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "ceriano-laghetto-mb-3-locali-ultimo-piano-libero-subito",
+      "_id": "property.ceriano-laghetto-mb-3-locali-ultimo-piano-libero-subito",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "ceriano-laghetto-mb-casa-indipendente-in-corte-di-4-famiglie",
+      "_id": "property.ceriano-laghetto-mb-casa-indipendente-in-corte-di-4-famiglie",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "ceriano-laghetto-mb-tre-locali-al-confine-con-saronno-con-ampi-spazi-esterni",
+      "_id": "property.ceriano-laghetto-mb-tre-locali-al-confine-con-saronno-con-ampi-spazi-esterni",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "caronno-pertusella-va-2-locali-mansardato",
+      "_id": "property.caronno-pertusella-va-2-locali-mansardato",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "cogliate-mb-3-locali-con-cucina-abitabile-e-servizi",
+      "_id": "property.cogliate-mb-3-locali-con-cucina-abitabile-e-servizi",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "limbiate-mb-2-locali-con-cucina-abitabile-e-servizi",
+      "_id": "property.limbiate-mb-2-locali-con-cucina-abitabile-e-servizi",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "cislago-va-3-locali-oltre-i-servizicantina-box-e-posto-auto",
+      "_id": "property.cislago-va-3-locali-oltre-i-servizicantina-box-e-posto-auto",
+      "from": "available",
+      "to": "sold"
+    },
+    {
+      "slug": "rovello-porro-co-porzione-di-bifamiliare",
+      "_id": "property.rovello-porro-co-porzione-di-bifamiliare",
+      "from": "available",
+      "to": "sold"
+    }
+  ]
+}
