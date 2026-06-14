@@ -2,10 +2,11 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Creocasa wordmark. The official logo is dark green, so on the dark UI it sits
- * on a soft white backing that *feathers out* at the edges (radial mask) — it
- * melts into the dark background instead of being a hard rounded plate, while
- * keeping the center fully opaque so the logo stays high-contrast (WCAG).
+ * Creocasa wordmark. The official logo is dark green (made for light surfaces),
+ * so on the dark UI it renders as a clean single-colour white-on-dark mark via a
+ * luminance filter — no backing plate, it sits directly in the glass. The colour
+ * PNG is untouched for any light surface. Nav + footer are the only consumers and
+ * both carry `.print-hide`, so the filter never reaches paper.
  */
 export function Logo({
   className,
@@ -18,17 +19,8 @@ export function Logo({
   alt?: string;
   priority?: boolean;
 }) {
-  // Opaque core under the logo, dissolving to transparent toward the edges.
-  const feather =
-    "radial-gradient(120% 150% at 50% 50%, #000 56%, rgba(0,0,0,0.5) 74%, transparent 90%)";
-
   return (
-    <span className={cn("relative inline-flex items-center px-6 py-2.5", className)}>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-white"
-        style={{ maskImage: feather, WebkitMaskImage: feather }}
-      />
+    <span className={cn("relative inline-flex items-center", className)}>
       <Image
         src="/logo-creocasa.png"
         alt={alt}
@@ -36,7 +28,12 @@ export function Logo({
         height={245}
         priority={priority}
         sizes="(max-width: 768px) 160px, 200px"
-        className={cn("relative w-auto", imgClassName)}
+        // brightness(0) flattens the art to black (alpha preserved), invert(1) lifts
+        // it to white; opacity softens pure #fff toward the editorial paper tone.
+        className={cn(
+          "relative w-auto opacity-95 [filter:brightness(0)_invert(1)]",
+          imgClassName,
+        )}
       />
     </span>
   );
