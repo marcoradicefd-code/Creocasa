@@ -1,6 +1,6 @@
 # STATUS — Creocasa
 
-Stato del progetto e cosa manca. (Aggiornato: rifiniture UI — logo, copy, ZoneGrid — e rimozione feature preferiti/stampa.)
+Stato del progetto e cosa manca. (Aggiornato: audit copertine + pulizia status immobili.)
 
 ## ✅ Fatto
 
@@ -10,7 +10,6 @@ Stato del progetto e cosa manca. (Aggiornato: rifiniture UI — logo, copy, Zone
 - **Rifiniture UI / contenuti** (recenti):
   - Rimossi gli **eyebrow** decorativi (slop) da sezioni marketing e hero; tenuti solo i funzionali.
   - **Header** `.liquid-glass` più opaco (0.8) — niente bleed-through in scroll.
-  - **Logo** ridisegnato white-on-dark (placca rimossa).
   - **Copy hero** più attivo/specifico + descender italic a norma.
   - **Feature preferiti/like rimossa** del tutto (lib/favorites, FavoriteButton, /preferiti, link, cookie-policy, robots).
   - **Pulsante "Stampa scheda" rimosso** (`window.print` in ShareActions); il CSS `@media print` resta inerte.
@@ -19,47 +18,65 @@ Stato del progetto e cosa manca. (Aggiornato: rifiniture UI — logo, copy, Zone
   - Schemi `property` + `testimonial`; `sanity.config.ts` / `sanity.cli.ts`.
   - Client/query in `src/sanity/lib/`; `src/lib/data.ts` async con **fallback al JSON**.
   - Invariante **sold/rented mai pubblici** spinta nel GROQ (`status == "available"`).
-  - **Migrazione eseguita**: 74 immobili (48 disponibili + 26 venduti) + 481 foto (asset) + 6 recensioni.
-  - Sito legge da Sanity con **read token server-only** (`SANITY_API_READ_TOKEN`).
-  - **React 19.2.7** (richiesto da `sanity@6`).
-  - **Studio pubblicato**: `https://creocasa-studio.sanity.studio` (CORS `localhost:3333` con credenziali).
+  - **Migrazione**: 74 immobili (stato iniziale 48 disponibili + 26 venduti) + 481 foto (asset) + 6 recensioni.
+  - Sito legge da Sanity con **read token server-only** (`SANITY_API_READ_TOKEN`). **React 19.2.7** (richiesto da `sanity@6`).
+  - **Studio pubblicato**: `https://creocasa-studio.sanity.studio` (CORS `localhost:3333` con credenziali; rotta embedded rimossa).
   - **Cache/freshness**: client pubblico `useCdn: true`; fetch in `data.ts` taggate per tipo
-    (`property`/`testimonial`, fallback 3600s); route webhook `src/app/api/revalidate/route.ts`
-    (HMAC) pronta → aggiornamento istantaneo con `revalidateTag` (da attivare al deploy).
+    (`property`/`testimonial`, fallback 3600s); route webhook `src/app/api/revalidate/route.ts` (HMAC) pronta (da attivare al deploy).
+- ⚠️ **25 immobili mal-statusati nascosti** (sticker "VENDUTO" in copertina, status available):
+  impostati a `sold` in blocco (`scripts/set-sold.mjs`, transaction atomica). **Available 48 → 23, venduti 26 → 51.**
+  Provvisorio su stima, **DA CONFERMARE con l'agenzia** prima del lancio
+  (record in `scripts/sold-applied-*.json` per riattivarli se confermano che alcuni sono ancora in vendita).
+- ⚠️ **4 cover manuali** ancora da fare (status `available`, solo copertina da cambiare):
+  - `cogliate-mb-villa-singola-di-nuova-costruzione-in-classe-a` (IN TRATTATIVA)
+  - `solaro-mi-3-locali-con-cucina-abitabile-e-servizi` (IN TRATTATIVA)
+  - `garbagnate-milanese-mi-3-locali-panoramico-in-vendita` (IN TRATTATIVA)
+  - `caronno-pertusella-va-terreno-edificabile` (cover brandizzata non foto; ℹ️ valutare se tenerla)
 
 ## ⏳ Manca / da fare
 
-### Deploy (sezione 12)
-- [ ] Su **Vercel** impostare le env: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION`, **`SANITY_API_READ_TOKEN`** (server-only), **`SANITY_REVALIDATE_SECRET`** (server-only, valore reale).
-- [ ] **NON** mettere il write token in produzione.
-- [ ] Aggiungere il dominio di produzione ai **CORS origins** di Sanity.
-- [ ] **Webhook revalidate** (attiva la sez. 14): su manage.sanity.io → API → Webhooks → Create:
-  URL `https://<dominio>/api/revalidate`, filter `_type in ["property","testimonial"]`,
-  projection `{_type}`, trigger create/update/delete, method POST, secret = `SANITY_REVALIDATE_SECRET`.
+### Pre-lancio
+- [ ] ⚠️ Revocare il **write token** su `manage.sanity.io` (non basta toglierlo da `.env`)
+- [ ] ⚠️ **4 cover manuali** nello Studio (vedi sopra — 3 da cambiare, 1 da valutare)
+- [ ] ℹ️ *(Opzionale)* Rimuovere il CSS `@media print` da `globals.css` (stampa già tolta, refactor veloce)
 
-### Studio (pannello agenzia)
-- [x] **CORS**: `http://localhost:3333` nei CORS origins con *Allow credentials* (per lo Studio in locale). Su Safari, se i cookie cross-site danno problemi, usare Chrome o lo Studio pubblicato.
-- [x] **Studio pubblicato**: `https://creocasa-studio.sanity.studio` (`studioHost` + `appId` fissati in `sanity.cli.ts`; ri-pubblica con `npx sanity deploy`).
-- [ ] Invitare l'agente come **Editor** (sanity.io/manage → Members).
-- [x] Rotta embedded `/studio` **rimossa** (`.studio-route-pending/`): superflua, lo Studio è pubblicato standalone (Turbopack va comunque in panic sul bundle `sanity`).
+### Deploy (su Vercel free, prima del lancio)
+- [ ] ⚠️ Su **Vercel**: env `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`,
+  `NEXT_PUBLIC_SANITY_API_VERSION`, `SANITY_API_READ_TOKEN` (se dataset privato), `SANITY_REVALIDATE_SECRET`
+- [ ] ⚠️ **NON** mettere il write token in produzione
+- [ ] ⚠️ Deploy su `.vercel.app` (**senza** dominio custom) con **Vercel Authentication** attiva
 
-### Sicurezza / pulizia
-- [x] `SANITY_API_WRITE_TOKEN` rimosso da `.env.local` (al sito serve solo il read token).
+### Lancio (con l'agenzia)
+- [ ] ⚠️ **Conferma status dei 25 nascosti** (vedi sotto "Da chiedere all'agenzia"): quali sono davvero `sold` e quali riattivare `available`
+- [ ] Aggiungere il dominio di produzione + i suoi URL ai **CORS origins** di Sanity
+- [ ] **Webhook revalidate**: su `manage.sanity.io` creare il webhook a `/api/revalidate` con il secret
+  (filter `_type in ["property","testimonial"]`, projection `{_type}`, trigger create/update/delete, POST)
+- [ ] Collegare il **dominio finale** al deploy Vercel
+- [ ] Passare a **Vercel Pro** (Hobby è solo per uso personale non commerciale)
+- [ ] Invitare l'agente come **Editor** su Sanity (`sanity.io/manage`)
 
-### Contenuti (lato agenzia, in Sanity)
-- [ ] **Copertina con sticker "VENDUTO"**: l'immobile `duplex-su-due-piani-in-piccola-palazzina`
-  è `available` ma la foto di copertina ha lo sticker "VENDUTO" stampato sopra → appare sulla
-  card "Solaro" della home e tra gli immobili in evidenza. Fix: cambiare copertina (riordinare
-  le foto) o, se è davvero venduto, impostare `status: sold` (lo nasconderebbe).
+### Post-lancio (nice to have)
+- [ ] *(Opzionale)* Sezione 15: contatti / team / servizi / copertura da Sanity invece che codice
+- [ ] *(Opzionale)* Audit esaustivo delle gallerie (~481 foto): finora controllate solo le 48 copertine
 
-### Opzionali
-- [~] Sezione 14 — revalidation tag-based **predisposta nel codice**: query taggate
-  (`property`/`testimonial`) con fallback a tempo (3600s), route `src/app/api/revalidate/route.ts`
-  pronta (HMAC), `useCdn: true`, placeholder `SANITY_REVALIDATE_SECRET` in `.env.local`.
-  **Manca al deploy**: creare il webhook su manage.sanity.io e impostare il secret reale (locale + Vercel).
-- [ ] Sezione 15 — impostazioni sito (contatti/team/servizi, ed eventualmente `CORE_ZONES`/comuni) da Sanity.
-- [ ] *(Pulizia)* Rimuovere il blocco `@media print` in `globals.css`: ora è inerte (il pulsante
-  "Stampa scheda" è stato tolto). Lasciarlo non fa danni; toglierlo se non si vuole più supportare la stampa.
+## ❓ Da chiedere all'agenzia — proprietà
+
+> Lista completa dei 25 nascosti in `scripts/sold-applied-2026-06-14T12-50-38-595Z.json`.
+
+1. **I 25 immobili nascosti come "venduti"** (avevano lo sticker "VENDUTO/VENDUTA" in copertina):
+   sono **tutti davvero venduti/affittati**? **Ce n'è qualcuno ancora in vendita?**
+   → per quelli ancora disponibili: li riattiviamo `available` e cambiamo la copertina (foto senza scritta).
+2. **I 3 "IN TRATTATIVA"** (restano in vendita, status `available`): confermare che sono ancora disponibili;
+   ok togliere la scritta "IN TRATTATIVA" dalla foto di copertina? (`cogliate-...-classe-a`,
+   `solaro-mi-3-locali-con-cucina-abitabile-e-servizi`, `garbagnate-...-panoramico`)
+3. **Terreno edificabile (Caronno Pertusella)**: la copertina è una card "TERRENO EDIFICABILE", non una foto.
+   È ancora disponibile? Hanno una **foto reale** del terreno da usare come copertina?
+4. **Foto "VENDUTO" dentro le gallerie** (non solo le copertine): vogliono un controllo completo delle ~481 foto?
+5. **Immobili "in evidenza"** in home: **quali** vogliono mettere in evidenza? (campo *featured* nello Studio)
+6. **Prezzi e dati**: prezzi, metrature e classi energetiche sono **aggiornati**? Qualcosa da correggere?
+7. **Gestione futura**: chi inserirà i nuovi immobili (l'agente come Editor)? Serve una mini-guida sullo Studio?
+8. **Comuni serviti**: l'elenco dei comuni è corretto/completo (per SEO e sezione home)?
+9. **Recensioni**: ok pubblicare le 6 recensioni Google attuali? Ne vogliono aggiungere altre?
 
 ## Comandi utili
 
@@ -68,9 +85,10 @@ pnpm dev            # sito su http://localhost:3000
 pnpm build          # build di verifica (deve passare)
 npx sanity dev      # Studio in locale (http://localhost:3333/studio)
 npx sanity deploy   # pubblica lo Studio su *.sanity.studio
-# migrazione (idempotente; serve il write token in .env.local):
-node --env-file=.env.local scripts/migrate-to-sanity.mjs --dry-run
-node --env-file=.env.local scripts/migrate-to-sanity.mjs
+# audit -> set sold (login CLI, niente token in env):
+npx sanity exec scripts/set-sold.mjs --with-user-token            # DRY-RUN (sola lettura)
+APPLY=1 npx sanity exec scripts/set-sold.mjs --with-user-token    # APPLY (scrittura)
 ```
 
 > Dettagli completi del backend: **SANITY-SETUP.md**. Note operative: **CLAUDE.md**.
+> Presentazione per l'agenzia: **PRESENTAZIONE-AGENZIA.md**.
