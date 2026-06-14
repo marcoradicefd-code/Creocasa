@@ -57,7 +57,9 @@ function normalize(r: Row): Property {
 const loadAvailable = cache(async (): Promise<Property[]> => {
   if (hasSanity) {
     try {
-      const docs = await client.fetch<Row[]>(AVAILABLE_PROPERTIES_QUERY);
+      const docs = await client.fetch<Row[]>(AVAILABLE_PROPERTIES_QUERY, {}, {
+        next: { tags: ["property"], revalidate: 3600 },
+      });
       // Use Sanity only if it actually returned listings; an empty result (e.g. before
       // migration) falls through to the JSON so the site is never blank during setup.
       if (docs && docs.length) return docs.map(normalize);
@@ -86,7 +88,9 @@ export async function getBySlug(slug: string): Promise<Property | undefined> {
 export async function getSoldCount(): Promise<number> {
   if (hasSanity) {
     try {
-      return await client.fetch<number>(SOLD_COUNT_QUERY);
+      return await client.fetch<number>(SOLD_COUNT_QUERY, {}, {
+        next: { tags: ["property"], revalidate: 3600 },
+      });
     } catch (err) {
       console.error("[data] Sanity non raggiungibile per il conteggio venduti:", err);
     }
@@ -248,7 +252,7 @@ export const getTestimonials = cache(async () => {
     try {
       const docs = await client.fetch<
         { quote: string; name: string; source: string | null }[]
-      >(TESTIMONIALS_QUERY);
+      >(TESTIMONIALS_QUERY, {}, { next: { tags: ["testimonial"], revalidate: 3600 } });
       if (docs && docs.length) {
         return docs.map((d) => ({
           quote: d.quote,

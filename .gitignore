@@ -40,6 +40,8 @@ yarn-error.log*
 
 # sanity studio dev runtime (auto-generated)
 .sanity
+# sanity studio deploy build output (npx sanity deploy)
+/dist
 
 # typescript
 *.tsbuildinfo

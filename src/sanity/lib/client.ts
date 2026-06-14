@@ -23,7 +23,10 @@ export const client = createClient({
   projectId: projectId || "placeholder",
   dataset,
   apiVersion,
-  useCdn: false, // server-side reads with a token; Next caching/ISR handles freshness
+  // Public reads go through the Sanity CDN (fast, cheap on the free tier). Freshness is
+  // driven by Next's tag-based cache: queries are tagged ('property'/'testimonial') and a
+  // Sanity webhook hits /api/revalidate -> revalidateTag on edit (3600s time fallback).
+  useCdn: true,
   token: readToken,
   perspective: "published",
 });

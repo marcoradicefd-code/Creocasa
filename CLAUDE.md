@@ -16,14 +16,22 @@ JSON** when Sanity is empty/unreachable — so the site never breaks. The sold/r
 invariant is enforced in GROQ (`status == "available"`), not just in app code. See
 **SANITY-SETUP.md** and **STATUS.md** (what's done / what's left).
 
+**Caching/freshness:** the public client uses `useCdn: true`; every `client.fetch` in
+`lib/data.ts` is tagged by document type (`property` / `testimonial`) with a 3600s time
+fallback. Instant updates come from `src/app/api/revalidate/route.ts` (HMAC-verified Sanity
+webhook → `revalidateTag(_type)`). The webhook is **not yet configured in production**
+(needs `SANITY_REVALIDATE_SECRET` + the webhook on manage.sanity.io at deploy).
+
 Key Sanity facts:
 - The site reads documents with a **server-only read token** `SANITY_API_READ_TOKEN`
   (this project needs a token to read docs via the API even on a public dataset; assets
   stay public on the CDN). NEVER prefix any token with `NEXT_PUBLIC_`.
 - **React is 19.2.x** (required by `sanity@6` — `useEffectEvent`). Don't downgrade to 19.1.
-- Studio: run standalone with `npx sanity dev` (port 3333) or `npx sanity deploy`. The
-  embedded `/studio` route is stashed in `.studio-route-pending/` (Turbopack panics on the
-  `sanity` bundle; re-enable with a webpack build if needed).
+- Studio: **published at `https://creocasa-studio.sanity.studio`** (`studioHost` + `appId`
+  in `sanity.cli.ts`; re-publish with `npx sanity deploy`). Run locally with `npx sanity dev`
+  (port 3333; CORS for `localhost:3333` is set with credentials). On Safari the cross-site
+  cookies break login — use Chrome or the published Studio. The embedded `/studio` route is
+  stashed in `.studio-route-pending/` (Turbopack panics on the `sanity` bundle).
 - Migration: `node --env-file=.env.local scripts/migrate-to-sanity.mjs` (idempotent;
   needs `SANITY_API_WRITE_TOKEN`, which is for migration only — remove it after).
 
@@ -49,7 +57,9 @@ Key Sanity facts:
 - New marketing section → `components/marketing/`, compose into `app/page.tsx`.
 - New form → reuse `components/forms/Fields.tsx` (inputCls, Field, GdprField, Honeypot)
   and `lib/form.ts` `zResolver`. Follow the success → WhatsApp/email pattern.
-- New data query → add a function in `lib/data.ts`, keep it pure/repository-style.
+- New data query → add a function in `lib/data.ts`, keep it pure/repository-style. Tag the
+  `client.fetch` by document type (`{ next: { tags: ['<type>'], revalidate: 3600 } }`) so the
+  `/api/revalidate` webhook can invalidate it on edit.
 - Scroll reveal → wrap content in `<Reveal>` and mark children `.gs-reveal`, or use
   `<GoldRule>` / `<CountUp>`.
 - Map → `components/map/GoogleMap` (keyless Google Maps embed). Pass `lat`/`lng`;
