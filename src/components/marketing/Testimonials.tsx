@@ -28,7 +28,7 @@ export async function Testimonials() {
                   <Star key={i} className="h-4 w-4 fill-gold text-gold" aria-hidden />
                 ))}
               </div>
-              <blockquote className="mt-5 flex-1 font-display text-lg font-medium italic leading-relaxed text-paper">
+              <blockquote className="mt-5 flex-1 font-display text-lg font-medium leading-relaxed text-paper">
                 “{t.quote}”
               </blockquote>
               <figcaption className="mt-6 text-sm">
