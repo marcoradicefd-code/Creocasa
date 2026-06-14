@@ -35,6 +35,38 @@ Key Sanity facts:
 - Migration: `node --env-file=.env.local scripts/migrate-to-sanity.mjs` (idempotent;
   needs `SANITY_API_WRITE_TOKEN`, which is for migration only — remove it after).
 
+## Struttura del progetto
+
+```
+creocasa/
+├─ PRODUCT.md DESIGN.md BACKEND.md SANITY-SETUP.md STATUS.md SKILLS.md   # docs
+├─ PRESENTAZIONE-AGENZIA.md                # doc per l'agenzia (non tecnico)
+├─ sanity.config.ts  sanity.cli.ts         # Studio (standalone, published)
+├─ sanity/schemaTypes/                     # property.ts · testimonial.ts · index.ts
+├─ scripts/                                # migrate-to-sanity.mjs · set-sold.mjs · sold-applied-*.json
+├─ public/property-images/                 # foto sorgente (anche su Sanity come asset)
+└─ src/
+   ├─ app/                                 # App Router (route = cartelle)
+   │  ├─ page.tsx layout.tsx globals.css sitemap.ts robots.ts not-found.tsx
+   │  ├─ immobili/ (+ [slug]/ + mappa/)    # catalogo, scheda, mappa
+   │  ├─ vendi/ cerca-casa/ calcola-mutuo/ # lead form, richiesta, mutuo
+   │  ├─ zone/[comune]/                    # pagina per comune
+   │  ├─ chi-siamo/ servizi/ contatti/ lavora-con-noi/ privacy/ cookie-policy/
+   │  └─ api/revalidate/                   # webhook Sanity -> revalidateTag
+   ├─ components/
+   │  ├─ marketing/ (Hero, FeaturedProperties, ZoneGrid, ProcessSteps, Testimonials, CtaBanner, SectionHeading)
+   │  ├─ property/  (PropertyCard, Gallery, ShareActions, MortgageCalc, InquiryForm, EnergyBadge)
+   │  ├─ site/      (Navbar, Footer, Logo)     · listing/ (FilterBar, SortSelect)
+   │  ├─ forms/ (Fields)  · motion/ (Reveal, HeroScrollCue, BreathingGlow)  · map/ (GoogleMap)  · providers/
+   ├─ lib/        data.ts · agency.ts · types.ts · format.ts · form.ts · utils.ts
+   ├─ sanity/lib/ client.ts · queries.ts · image.ts
+   └─ data/       properties.json · cities.json     # fallback / coordinate comuni
+```
+
+Flusso dati: `Sanity` → `src/sanity/lib/{client,queries}.ts` → `src/lib/data.ts` (helper async,
+fallback al JSON) → server components in `src/app/**`. Le mutation ai dati si fanno **solo** dallo
+Studio o da `scripts/` (es. `set-sold.mjs` via `sanity exec --with-user-token`).
+
 ## Hard rules (do not break)
 
 1. **Animation engine separation.** GSAP/ScrollTrigger = scroll effects only.
