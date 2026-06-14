@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zResolver } from "@/lib/form";
@@ -32,6 +32,9 @@ export function InquiryForm({
   heading?: string;
 }) {
   const [sent, setSent] = useState<FormData | null>(null);
+  // A11y: focus sul messaggio di conferma quando il pannello entra (mode="wait" monta il
+  // pannello dopo l'uscita del form, quindi uso onAnimationComplete, non un effect su `sent`).
+  const okRef = useRef<HTMLParagraphElement>(null);
   const subject = propertyTitle
     ? `Richiesta informazioni: ${propertyTitle}`
     : "Richiesta dal sito Creocasa";
@@ -73,12 +76,18 @@ export function InquiryForm({
         {sent ? (
           <motion.div
             key="ok"
+            role="status"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: EASE_OUT_STRONG }}
+            onAnimationComplete={() => okRef.current?.focus()}
             className="mt-5"
           >
-            <p className="flex items-center gap-2 text-sm text-ok">
+            <p
+              ref={okRef}
+              tabIndex={-1}
+              className="flex items-center gap-2 text-sm text-ok outline-none"
+            >
               <Check className="h-4 w-4" aria-hidden />
               Richiesta pronta: inviala con un tocco.
             </p>

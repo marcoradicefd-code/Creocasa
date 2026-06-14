@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import { AGENCY, waLink } from "@/lib/agency";
@@ -31,6 +32,14 @@ export function FormSuccess({
   phoneNote?: string;
   large?: boolean;
 }) {
+  // A11y (WCAG 4.1.3 / 2.4.3): quando il form passa a successo, sposta il focus sul titolo
+  // (annuncio affidabile dello screen reader + utile alla tastiera); role="status" sul
+  // pannello e' il backup live-region.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    titleRef.current?.focus();
+  }, []);
+
   const primaryCls =
     "rounded-full bg-gold py-3.5 text-sm font-medium text-ink transition-colors hover:bg-gold-bright";
   const secondaryCls =
@@ -59,6 +68,7 @@ export function FormSuccess({
 
   return (
     <motion.div
+      role="status"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: EASE_OUT_STRONG }}
@@ -67,7 +77,11 @@ export function FormSuccess({
       <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
         <Check className="h-7 w-7" aria-hidden />
       </span>
-      <h2 className={`mt-6 font-display font-semibold text-paper ${large ? "text-3xl" : "text-2xl"}`}>
+      <h2
+        ref={titleRef}
+        tabIndex={-1}
+        className={`mt-6 font-display font-semibold text-paper outline-none ${large ? "text-3xl" : "text-2xl"}`}
+      >
         {title}
       </h2>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-mist">{message}</p>
