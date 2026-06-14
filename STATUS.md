@@ -1,6 +1,6 @@
 # STATUS — Creocasa
 
-Stato del progetto e cosa manca. (Aggiornato: audit copertine + pulizia status immobili.)
+Stato del progetto e cosa manca. (Aggiornato: audit completo sito + fix a11y, security headers, OG image.)
 
 ## ✅ Fatto
 
@@ -32,6 +32,15 @@ Stato del progetto e cosa manca. (Aggiornato: audit copertine + pulizia status i
   - `solaro-mi-3-locali-con-cucina-abitabile-e-servizi` (IN TRATTATIVA)
   - `garbagnate-milanese-mi-3-locali-panoramico-in-vendita` (IN TRATTATIVA)
   - `caronno-pertusella-va-terreno-edificabile` (cover brandizzata non foto; ℹ️ valutare se tenerla)
+- **Audit completo del sito** (sicurezza / design / UI-UX / performance — workflow multi-agente + misure live):
+  0 critici, 0 vulnerabilità, invariante sold/rented integra. Risolti/aggiunti:
+  - ✅ **A11y form** (era l'unico finding *medium*): la conferma d'invio ora ha `role="status"` + il focus va
+    sul titolo (`FormSuccess.tsx` per Valutazione/Buyer/Careers, `InquiryForm.tsx`) — WCAG 4.1.3/2.4.3, verificato live.
+  - ✅ **Security headers** in `next.config.ts` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+    `Permissions-Policy`, HSTS).
+  - ✅ **OG image** di default (`src/app/opengraph-image.tsx`, `next/og`); le schede usano la cover.
+  - ✅ **`perspective:'published'` verificato end-to-end**: 1 draft nel dataset, il sito ne vede 0; nessun campo privato esposto.
+  - ℹ️ `pnpm audit`: 3 moderate ma **fuori dal runtime del sito** (toolchain Sanity Studio/CLI + `postcss` build-time).
 
 ## ⏳ Manca / da fare
 
@@ -61,6 +70,11 @@ Stato del progetto e cosa manca. (Aggiornato: audit copertine + pulizia status i
 ### Post-lancio (nice to have)
 - [ ] *(Opzionale)* Sezione 15: contatti / team / servizi / copertura da Sanity invece che codice
 - [ ] *(Opzionale)* Audit esaustivo delle gallerie (~481 foto): finora controllate solo le 48 copertine
+- [ ] *(Opzionale)* **CSP stretta** con nonce middleware (gli header base sono già attivi; superficie XSS verificata nulla)
+- [ ] *(Opzionale)* Bump `sanity`/`next` per chiudere le **3 moderate** di `pnpm audit` (non nel runtime del sito)
+- [ ] *(Opzionale, polish dall'audit)* a11y minori: focus-trap sheet filtri mobile, stato attivo menu mobile,
+  annuncio step `/vendi`; coerenza `Footer` `foundedYear`; rimuovere subset corsivo Montserrat inutilizzato;
+  trasformazioni immagini Sanity (`urlFor`/`?auto=format`); `Promise.all` sulle fetch della home
 
 ## ❓ Da chiedere all'agenzia — proprietà
 
