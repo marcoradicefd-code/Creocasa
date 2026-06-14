@@ -16,7 +16,6 @@ export function FeaturedProperties({ properties }: { properties: Property[] }) {
     <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
-          eyebrow="Selezione del mese"
           title={
             <>
               Immobili <em className="text-gold">in evidenza</em>

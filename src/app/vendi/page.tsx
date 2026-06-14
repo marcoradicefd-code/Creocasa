@@ -36,7 +36,6 @@ export default async function SellPage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_minmax(420px,540px)] lg:gap-16">
           {/* Pitch */}
           <div className="lg:pt-8">
-            <p className="eyebrow">Valutazione gratuita</p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.05] text-paper md:text-6xl">
               Quanto vale
               <br />

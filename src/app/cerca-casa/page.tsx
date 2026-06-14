@@ -33,7 +33,6 @@ export default function BuyerPage() {
       <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[1fr_minmax(420px,560px)] lg:gap-16">
           <div className="lg:pt-8">
-            <p className="eyebrow">Cerca casa</p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.05] text-paper md:text-6xl">
               Non trovi
               <br />

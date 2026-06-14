@@ -78,12 +78,9 @@ export function Hero({ property }: { property: Property }) {
       <div className="absolute inset-0 bg-ink/25" aria-hidden />
 
       <div data-hero-copy className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-40 md:px-8 md:pb-28">
-        <p data-hero-reveal className="eyebrow">
-          Agenzia immobiliare dal 1988 · Solaro e Brianza Ovest
-        </p>
         <h1
           data-hero-reveal
-          className="mt-5 max-w-4xl font-display font-semibold leading-[1.04] text-paper [text-shadow:0_2px_28px_rgba(6,8,16,0.6)]"
+          className="max-w-4xl font-display font-semibold leading-[1.04] text-paper [text-shadow:0_2px_28px_rgba(6,8,16,0.6)]"
           style={{ fontSize: "clamp(2.9rem, 6vw, 5.5rem)" }}
         >
           La casa giusta nasce da chi

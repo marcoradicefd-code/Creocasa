@@ -9,7 +9,7 @@ export function SectionHeading({
   className,
   align = "left",
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   lede?: string;
   className?: string;
@@ -18,8 +18,13 @@ export function SectionHeading({
   const centered = align === "center";
   return (
     <header className={cn(centered && "flex flex-col items-center text-center", className)}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-tight text-paper md:text-5xl">
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+      <h2
+        className={cn(
+          "max-w-2xl font-display text-4xl font-semibold leading-tight text-paper md:text-5xl",
+          eyebrow && "mt-3",
+        )}
+      >
         {title}
       </h2>
       <GoldRule className={cn("mt-5 w-16", centered && "mx-auto")} />

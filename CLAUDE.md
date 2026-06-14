@@ -30,8 +30,8 @@ Key Sanity facts:
 - Studio: **published at `https://creocasa-studio.sanity.studio`** (`studioHost` + `appId`
   in `sanity.cli.ts`; re-publish with `npx sanity deploy`). Run locally with `npx sanity dev`
   (port 3333; CORS for `localhost:3333` is set with credentials). On Safari the cross-site
-  cookies break login — use Chrome or the published Studio. The embedded `/studio` route is
-  stashed in `.studio-route-pending/` (Turbopack panics on the `sanity` bundle).
+  cookies break login — use Chrome or the published Studio. (No embedded in-app `/studio`
+  route: Turbopack panics on the `sanity` bundle, and the published Studio covers the agency.)
 - Migration: `node --env-file=.env.local scripts/migrate-to-sanity.mjs` (idempotent;
   needs `SANITY_API_WRITE_TOKEN`, which is for migration only — remove it after).
 

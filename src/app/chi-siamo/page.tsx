@@ -27,7 +27,6 @@ export default async function AboutPage() {
     <div className="pt-24 md:pt-28">
       <section className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="max-w-3xl">
-          <p className="eyebrow">Chi siamo</p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.05] text-paper md:text-6xl">
             La casa giusta nasce da chi
             <br />
@@ -54,7 +53,6 @@ export default async function AboutPage() {
 
       {/* Team */}
       <section className="mx-auto mt-24 max-w-7xl px-5 md:px-8">
-        <p className="eyebrow">Le persone</p>
         <h2 className="mt-3 font-display text-3xl font-semibold text-paper md:text-4xl">
           Chi ti accompagna
         </h2>

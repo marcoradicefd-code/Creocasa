@@ -105,10 +105,12 @@ body {
 /* Liquid glass: floating translucent surface with a subtle rim light.
    Used by the navbar pill, adapted from the supplied header spec. */
 .liquid-glass {
-  background: oklch(0.14 0.016 270 / 0.55);
+  /* Opacity kept high (0.8) so page content scrolling underneath stays muted by the
+     pill and never bleeds through legibly behind the nav text. */
+  background: oklch(0.14 0.016 270 / 0.8);
   background-blend-mode: luminosity;
-  backdrop-filter: blur(12px) saturate(1.2);
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
   border: none;
   box-shadow: inset 0 1px 1px oklch(0.96 0.008 85 / 0.08), var(--shadow-card);
   position: relative;

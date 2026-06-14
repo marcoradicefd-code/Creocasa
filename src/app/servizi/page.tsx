@@ -16,7 +16,6 @@ export default function ServicesPage() {
     <div className="pt-24 md:pt-28">
       <section className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="max-w-3xl">
-          <p className="eyebrow">I nostri servizi</p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.05] text-paper md:text-6xl">
             Vendere e affittare,
             <br />

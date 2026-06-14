@@ -33,7 +33,7 @@ Stato del progetto e cosa manca. (Aggiornato: Studio pubblicato + revalidation t
 - [x] **CORS**: `http://localhost:3333` nei CORS origins con *Allow credentials* (per lo Studio in locale). Su Safari, se i cookie cross-site danno problemi, usare Chrome o lo Studio pubblicato.
 - [x] **Studio pubblicato**: `https://creocasa-studio.sanity.studio` (`studioHost` + `appId` fissati in `sanity.cli.ts`; ri-pubblica con `npx sanity deploy`).
 - [ ] Invitare l'agente come **Editor** (sanity.io/manage → Members).
-- [ ] *(Opzionale)* Riattivare la rotta embedded `/studio` (file pronto in `.studio-route-pending/`): ora che React è 19.2 potrebbe buildare; verificare con turbopack, eventualmente webpack.
+- [x] Rotta embedded `/studio` **rimossa** (`.studio-route-pending/`): superflua, lo Studio è pubblicato standalone (Turbopack va comunque in panic sul bundle `sanity`).
 
 ### Sicurezza / pulizia
 - [ ] Rimuovere `SANITY_API_WRITE_TOKEN` da `.env.local` (migrazione fatta; al sito serve solo il read token).

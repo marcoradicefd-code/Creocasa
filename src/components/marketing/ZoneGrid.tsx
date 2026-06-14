@@ -17,7 +17,6 @@ export function ZoneGrid({ zones }: { zones: ZoneEntry[] }) {
     <section className="border-y hairline bg-ink-deep">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <SectionHeading
-          eyebrow="Il territorio"
           align="center"
           title={
             <>

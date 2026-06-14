@@ -32,7 +32,6 @@ export default async function ListingPage({
     <div className="mx-auto max-w-7xl px-5 pb-24 pt-28 md:px-8 md:pt-36">
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="eyebrow">Il catalogo</p>
           <h1 className="mt-3 font-display text-4xl font-semibold text-paper md:text-5xl">
             Immobili <em className="text-gold">in vendita</em>
           </h1>

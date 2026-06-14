@@ -33,7 +33,6 @@ export default function CareersPage() {
       <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[1fr_minmax(380px,500px)] lg:gap-16">
           <div className="lg:pt-8">
-            <p className="eyebrow">Lavora con noi</p>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.05] text-paper md:text-6xl">
               Costruiamo
               <br />

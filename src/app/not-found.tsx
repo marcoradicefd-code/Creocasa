@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-5 text-center">
-      <p className="eyebrow">Errore 404</p>
       <h1 className="mt-4 font-display text-6xl font-semibold text-paper md:text-8xl">
         Pagina <em className="text-gold">non trovata</em>
       </h1>

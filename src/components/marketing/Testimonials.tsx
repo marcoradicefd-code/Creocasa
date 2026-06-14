@@ -1,5 +1,4 @@
 import { Star } from "lucide-react";
-import { AGENCY } from "@/lib/agency";
 import { getTestimonials } from "@/lib/data";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -10,7 +9,6 @@ export async function Testimonials() {
     <section className="border-y hairline bg-ink-deep">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
         <SectionHeading
-          eyebrow={`${AGENCY.googleRating} su Google · recensioni verificate`}
           align="center"
           title={
             <>

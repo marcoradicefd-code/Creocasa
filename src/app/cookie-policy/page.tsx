@@ -12,7 +12,6 @@ export default function CookiePolicyPage() {
   return (
     <div className="pt-24 md:pt-28">
       <article className="mx-auto max-w-3xl px-5 pb-24 md:px-8">
-        <p className="eyebrow">Informativa</p>
         <h1 className="mt-3 font-display text-4xl font-semibold text-paper md:text-5xl">
           Cookie Policy
         </h1>

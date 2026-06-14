@@ -43,6 +43,9 @@ yarn-error.log*
 # sanity studio deploy build output (npx sanity deploy)
 /dist
 
+# installed agent skills (materialized from skills-lock.json; re-add with `npx skills add`)
+.agents/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

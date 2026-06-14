@@ -19,7 +19,6 @@ export default async function MapPage() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Mappa</p>
             <h1 className="mt-2 font-display text-3xl font-semibold text-paper md:text-4xl">
               Gli immobili <em className="text-gold">sul territorio</em>
             </h1>

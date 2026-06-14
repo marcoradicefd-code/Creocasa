@@ -296,8 +296,7 @@ export default async function PropertyPage({
       {similar.length > 0 ? (
         <section className="mt-24 border-t hairline">
           <div className="mx-auto max-w-7xl px-5 pt-16 md:px-8">
-            <p className="eyebrow">Potrebbero interessarti</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold text-paper md:text-4xl">
+            <h2 className="font-display text-3xl font-semibold text-paper md:text-4xl">
               Immobili <em className="text-gold">simili</em>
             </h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

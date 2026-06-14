@@ -71,7 +71,6 @@ export default async function ZonePage({
         </nav>
 
         <header className="mt-6 max-w-3xl">
-          <p className="eyebrow">Zona · {province}</p>
           <h1 className="mt-3 font-display text-4xl font-semibold leading-tight text-paper md:text-6xl">
             Case in vendita a <em className="text-gold">{city}</em>
           </h1>

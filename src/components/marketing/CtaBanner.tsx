@@ -9,8 +9,7 @@ export function CtaBanner() {
       <Reveal>
         <div className="gs-reveal relative overflow-hidden rounded-3xl border border-gold/25 bg-surface px-7 py-16 text-center md:px-16 md:py-24">
           <BreathingGlow className="-top-32 left-1/2 h-72 w-[42rem] -translate-x-1/2" />
-          <p className="eyebrow">Valutazione gratuita</p>
-          <h2 className="mx-auto mt-4 max-w-2xl font-display text-4xl font-semibold leading-tight text-paper md:text-6xl">
+          <h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold leading-tight text-paper md:text-6xl">
             Quanto vale <em className="text-gold">la tua casa?</em>
           </h2>
           <p className="mx-auto mt-5 max-w-md text-base font-light text-mist">

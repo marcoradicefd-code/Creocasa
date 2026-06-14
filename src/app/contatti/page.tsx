@@ -29,7 +29,6 @@ export default function ContactPage() {
     <div className="pt-24 md:pt-28">
       <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8">
         <div className="max-w-2xl">
-          <p className="eyebrow">Contatti</p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-paper md:text-6xl">
             Parliamo <em className="text-gold">di persona</em>
           </h1>

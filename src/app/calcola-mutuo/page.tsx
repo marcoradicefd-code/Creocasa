@@ -33,7 +33,6 @@ export default function MortgagePage() {
     <div className="pt-24 md:pt-28">
       <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8">
         <div className="max-w-2xl">
-          <p className="eyebrow">Strumenti</p>
           <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-paper md:text-6xl">
             Calcola <em className="text-gold">la rata</em> del mutuo
           </h1>

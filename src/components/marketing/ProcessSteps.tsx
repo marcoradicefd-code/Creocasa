@@ -26,7 +26,6 @@ export function ProcessSteps() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
       <SectionHeading
-        eyebrow="Vendere con Creocasa"
         title={
           <>
             Come <em className="text-gold">funziona</em>
