@@ -68,6 +68,14 @@ Key Sanity facts:
   reduced-motion guarded). New marketing animations follow these.
 - Navbar is a floating `.liquid-glass` pill (`components/site/Navbar`); the mobile
   full-screen menu is a sibling `<nav>` — keep the pill at `relative z-50` above it.
+- Logo (`components/site/Logo`) renders **white-on-dark** via a luminance filter
+  (`brightness(0) invert(1)`), no backing plate. The colour PNG is for light surfaces;
+  nav + footer are print-hidden so the filter never reaches paper.
+- Home "Cerca per comune" → `components/marketing/ZoneGrid`, fed by `getTopZones(limit)`
+  in `lib/data.ts` (top comuni by AVAILABLE count, each with a real cover) + a CTA to
+  `/immobili` (the full coverage lives there). `CORE_ZONES` (`lib/agency.ts`) is now used
+  only for the JSON-LD `areaServed`, not the visible grid.
+- No favorites/likes feature (removed) and no in-page print button.
 
 ## Gotchas
 
