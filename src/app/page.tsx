@@ -1,7 +1,7 @@
 import { Hero } from "@/components/marketing/Hero";
 import { StatsStrip } from "@/components/marketing/StatsStrip";
 import { FeaturedProperties } from "@/components/marketing/FeaturedProperties";
-import { ZoneGrid, type ZoneEntry } from "@/components/marketing/ZoneGrid";
+import { ZoneGrid } from "@/components/marketing/ZoneGrid";
 import { ProcessSteps } from "@/components/marketing/ProcessSteps";
 import { Testimonials } from "@/components/marketing/Testimonials";
 import { CtaBanner } from "@/components/marketing/CtaBanner";
@@ -9,7 +9,7 @@ import {
   getAvailable,
   getFeatured,
   getSoldCount,
-  getCitiesWithCount,
+  getTopZones,
   getTestimonials,
 } from "@/lib/data";
 import { AGENCY, CORE_ZONES, SITE_URL } from "@/lib/agency";
@@ -50,18 +50,8 @@ export default async function HomePage() {
   const heroProperty =
     featured.find((p) => p.slug.includes("misinto")) ?? featured[0] ?? available[0];
 
-  const counts = await getCitiesWithCount();
   const reviews = await getTestimonials();
-  const zones: ZoneEntry[] = CORE_ZONES.map((city) => {
-    const entry = counts.find((c) => c.city === city);
-    const sample = available.find((p) => p.city === city);
-    return {
-      city,
-      province: entry?.province ?? "MI",
-      count: entry?.count ?? 0,
-      cover: sample?.cover ?? null,
-    };
-  });
+  const zones = await getTopZones(6);
 
   return (
     <>

@@ -114,6 +114,29 @@ export async function getCitiesWithCount(): Promise<
     .sort((a, b) => b.count - a.count);
 }
 
+export type Zone = {
+  city: string;
+  province: string;
+  count: number;
+  cover: string | null;
+};
+
+/** Top municipalities by AVAILABLE listings (count DESC), capped, each enriched with a
+ * cover from one of its available properties. Only cities that actually have inventory
+ * appear (getCitiesWithCount derives from getAvailable), so every card has a real photo
+ * and count. The home "Cerca per comune" grid reads this; broader coverage lives on
+ * /immobili. */
+export async function getTopZones(limit = 6): Promise<Zone[]> {
+  const available = await getAvailable();
+  const counts = await getCitiesWithCount();
+  return counts.slice(0, limit).map((c) => ({
+    city: c.city,
+    province: c.province,
+    count: c.count,
+    cover: available.find((p) => p.city === c.city)?.cover ?? null,
+  }));
+}
+
 export function citySlug(city: string): string {
   return city
     .toLowerCase()
