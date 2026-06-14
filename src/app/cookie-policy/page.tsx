@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AGENCY } from "@/lib/agency";
 
 export const metadata: Metadata = {
@@ -23,18 +22,6 @@ export default function CookiePolicyPage() {
               Questo sito è realizzato per ridurre al minimo il tracciamento.
               Utilizziamo esclusivamente tecnologie necessarie al funzionamento:
               non impieghiamo cookie di profilazione di terze parti.
-            </p>
-          </section>
-
-          <section>
-            <h2>Memorizzazione locale dei preferiti</h2>
-            <p>
-              Quando salvi un immobile tra i{" "}
-              <Link href="/preferiti">preferiti</Link>, l&apos;elenco viene
-              conservato nella memoria locale del tuo browser (localStorage) sul
-              dispositivo che stai usando. Questo dato non viene inviato ai nostri
-              server e puoi rimuoverlo in qualsiasi momento svuotando i dati del
-              sito dal tuo browser.
             </p>
           </section>
 

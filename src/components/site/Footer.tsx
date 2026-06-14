@@ -8,7 +8,6 @@ const NAV = [
   { href: "/vendi", label: "Vendi casa" },
   { href: "/cerca-casa", label: "Cerca casa" },
   { href: "/calcola-mutuo", label: "Calcola il mutuo" },
-  { href: "/preferiti", label: "I tuoi preferiti" },
 ];
 
 const AGENZIA = [

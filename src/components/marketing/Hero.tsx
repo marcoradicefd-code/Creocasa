@@ -80,17 +80,17 @@ export function Hero({ property }: { property: Property }) {
       <div data-hero-copy className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-40 md:px-8 md:pb-28">
         <h1
           data-hero-reveal
-          className="max-w-4xl font-display font-semibold leading-[1.04] text-paper [text-shadow:0_2px_28px_rgba(6,8,16,0.6)]"
+          className="max-w-4xl font-display font-semibold leading-[1.1] pb-1 text-paper [text-shadow:0_2px_28px_rgba(6,8,16,0.6)]"
           style={{ fontSize: "clamp(2.9rem, 6vw, 5.5rem)" }}
         >
-          La casa giusta nasce da chi
+          La casa giusta la trova
           <br className="hidden sm:block" />
-          <em className="text-gold"> conosce ogni strada</em>
+          <em className="text-gold"> chi conosce ogni strada</em>
         </h1>
         <p data-hero-reveal className="mt-6 max-w-xl text-base leading-relaxed text-paper md:text-lg [text-shadow:0_1px_16px_rgba(6,8,16,0.55)]">
-          Da trentotto anni accompagniamo le famiglie della Brianza Ovest nella
-          vendita e nell&apos;acquisto della casa. Con trasparenza, di persona,
-          una via alla volta.
+          Da trentotto anni affianchiamo le famiglie della Brianza Ovest che
+          comprano e vendono casa. Di persona, con trasparenza, sul valore reale
+          della tua via.
         </p>
 
         <div data-hero-reveal className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

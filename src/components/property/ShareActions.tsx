@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Link2, Printer } from "lucide-react";
+import { Check, Link2 } from "lucide-react";
 import { waLink } from "@/lib/agency";
 
 export function ShareActions({ title, url }: { title: string; url: string }) {
@@ -33,10 +33,6 @@ export function ShareActions({ title, url }: { title: string; url: string }) {
       <button type="button" onClick={copy} className={btn}>
         {copied ? <Check className="h-4 w-4 text-ok" aria-hidden /> : <Link2 className="h-4 w-4" aria-hidden />}
         {copied ? "Copiato" : "Copia link"}
-      </button>
-      <button type="button" onClick={() => window.print()} className={btn}>
-        <Printer className="h-4 w-4" aria-hidden />
-        Stampa scheda
       </button>
     </div>
   );

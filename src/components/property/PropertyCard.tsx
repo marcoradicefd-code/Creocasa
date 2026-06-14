@@ -6,7 +6,6 @@ import { motion } from "motion/react";
 import { BedDouble, Bath, Ruler, ArrowRight } from "lucide-react";
 import type { Property } from "@/lib/types";
 import { formatPrice, TYPE_LABEL } from "@/lib/format";
-import { FavoriteButton } from "./FavoriteButton";
 import { cn, EASE_OUT_STRONG } from "@/lib/utils";
 
 export function PropertyCard({
@@ -90,7 +89,6 @@ export function PropertyCard({
           </div>
         </div>
       </Link>
-      <FavoriteButton slug={p.slug} className="absolute right-4 top-4" />
     </motion.article>
   );
 }

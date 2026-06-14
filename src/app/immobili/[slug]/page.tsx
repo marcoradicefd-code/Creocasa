@@ -10,7 +10,6 @@ import { EnergyBadge } from "@/components/property/EnergyBadge";
 import { MortgageCalc } from "@/components/property/MortgageCalc";
 import { ShareActions } from "@/components/property/ShareActions";
 import { InquiryForm } from "@/components/property/InquiryForm";
-import { FavoriteButton } from "@/components/property/FavoriteButton";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { GoogleMap } from "@/components/map/GoogleMap";
 
@@ -160,15 +159,9 @@ export default async function PropertyPage({
               ) : null}
             </p>
           </div>
-          <div className="flex items-center gap-4">
-            <p className="font-display text-3xl font-semibold tabular-nums text-gold md:text-4xl">
-              {formatPrice(p.price)}
-            </p>
-            <FavoriteButton
-              slug={p.slug}
-              className="relative right-0 top-0 border hairline bg-surface"
-            />
-          </div>
+          <p className="font-display text-3xl font-semibold tabular-nums text-gold md:text-4xl">
+            {formatPrice(p.price)}
+          </p>
         </header>
 
         <div className="mt-8">
