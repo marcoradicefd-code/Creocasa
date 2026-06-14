@@ -15,6 +15,7 @@ const LINKS = [
   { href: "/servizi", label: "Servizi" },
   { href: "/chi-siamo", label: "Chi siamo" },
   { href: "/contatti", label: "Contatti" },
+  { href: "/lavora-con-noi", label: "Lavora con noi" },
 ];
 
 export function Navbar() {
