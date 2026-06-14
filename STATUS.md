@@ -49,8 +49,11 @@ Stato del progetto e cosa manca. (Aggiornato: audit copertine + pulizia status i
 ### Lancio (con l'agenzia)
 - [ ] ⚠️ **Conferma status dei 25 nascosti** (vedi sotto "Da chiedere all'agenzia"): quali sono davvero `sold` e quali riattivare `available`
 - [ ] Aggiungere il dominio di produzione + i suoi URL ai **CORS origins** di Sanity
-- [ ] **Webhook revalidate**: su `manage.sanity.io` creare il webhook a `/api/revalidate` con il secret
-  (filter `_type in ["property","testimonial"]`, projection `{_type}`, trigger create/update/delete, POST)
+- [~] **Webhook revalidate**: `SANITY_REVALIDATE_SECRET` **generato e già messo in `.env.local`** (locale).
+  La procedura sul webhook si fa **una volta collegato il dominio** (Sanity non raggiunge `localhost`):
+  su `manage.sanity.io` → API → Webhooks → Create a `https://<dominio>/api/revalidate`
+  (filter `_type in ["property","testimonial"]`, projection `{_type}`, trigger create/update/delete, POST,
+  **Secret = lo stesso valore** di `.env.local`). Mettere lo **stesso** secret anche nelle env di **Vercel**.
 - [ ] Collegare il **dominio finale** al deploy Vercel
 - [ ] Passare a **Vercel Pro** (Hobby è solo per uso personale non commerciale)
 - [ ] Invitare l'agente come **Editor** su Sanity (`sanity.io/manage`)
