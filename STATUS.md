@@ -45,7 +45,7 @@ Stato del progetto e cosa manca. (Aggiornato: audit completo sito + fix a11y, se
 ## ⏳ Manca / da fare
 
 ### Pre-lancio
-- [ ] ⚠️ Revocare il **write token** su `manage.sanity.io` (non basta toglierlo da `.env`)
+- [x] ✅ Revocato il **write token** (Editor) su `manage.sanity.io` (2026-06-22)
 - [ ] ⚠️ **4 cover manuali** nello Studio (vedi sopra — 3 da cambiare, 1 da valutare)
 - [ ] ℹ️ *(Opzionale)* Rimuovere il CSS `@media print` da `globals.css` (stampa già tolta, refactor veloce)
 
