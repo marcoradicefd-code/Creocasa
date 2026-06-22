@@ -86,15 +86,82 @@ Tutto si gestisce da un **pannello semplice** (Sanity Studio):
 
 🔗 **https://creocasa-studio.sanity.studio**
 
-Da lì, in autonomia, potete:
+Si entra con l'email che vi abbiamo abilitato (login con Google o email). Non serve installare
+nulla: il pannello si apre dal browser, anche da telefono. Le modifiche si vedono sul sito **in
+pochi istanti**.
 
-- **Aggiungere o modificare immobili**: foto, prezzo, descrizione, dati, posizione sulla mappa.
-- Mettere un immobile **"in evidenza"** in home con una spunta.
-- Segnare un immobile **"venduto"**: **sparisce automaticamente** dal sito e finisce solo nel
-  contatore "venduti di recente". **Nessun immobile venduto resta pubblico, mai.**
-- Gestire le **recensioni**.
+Nel pannello trovate due elenchi: **Immobile** e **Recensione**. Da lì gestite tutto in autonomia.
 
-Le modifiche si vedono sul sito **in pochi istanti**.
+---
+
+## Cosa potete compilare da Sanity (e cosa no)
+
+**Gestite da soli, dal pannello:**
+
+- **Gli immobili** — tutti i dati e le foto di ogni immobile (elenco dettagliato qui sotto).
+- **Le recensioni** — le testimonianze che compaiono in home.
+
+**Restano fissi nel sito** (cambiano di rado; per modificarli basta scriverci):
+
+- Dati dell'agenzia (telefono, indirizzo, email, orari), team, elenco servizi, testi delle
+  pagine "Chi siamo / Servizi / Contatti", privacy e cookie.
+
+---
+
+## Scheda Immobile: cosa si compila, campo per campo
+
+Aprendo un immobile (o creandone uno nuovo) trovate questi campi, divisi in tre sezioni.
+
+**Principale**
+- **Titolo completo** e **Titolo breve** — il titolo lungo per la pagina, quello corto per le card.
+- **Slug** — l'indirizzo della pagina. Si genera da solo dal titolo breve; di norma non si tocca.
+- **Riferimento** — il vostro codice interno dell'immobile (facoltativo).
+- **Stato** — *Disponibile · Venduto · Affittato*. **Solo "Disponibile" compare sul sito.**
+- **In evidenza in home** — interruttore: se attivo, l'immobile va tra quelli in primo piano in home.
+- **Tipologia** — Appartamento · Villa · Commerciale · Nuova costruzione.
+- **Contratto** — Vendita · Affitto.
+- **Comune** e **Provincia** (sigla, es. MI).
+- **Prezzo (€)** — lasciatelo vuoto per mostrare "Prezzo su richiesta".
+
+**Dettagli**
+- **Superficie (m²)**, **Giardino (m²)**, **Locali**, **Bagni**, **Prezzo al m²**.
+- **Disponibilità** — testo libero (es. "libero subito").
+- **Classe energetica** (A4 → G) e **Indice energetico** (kWh/m² anno) — generano l'etichetta colorata.
+- **Descrizione** — il testo descrittivo dell'immobile.
+
+**Foto e posizione**
+- **Foto** — trascinate qui le immagini. **La prima foto è la copertina.** Per riordinarle si
+  trascinano; per ognuna potete scrivere un breve **testo alternativo** (utile per Google e accessibilità).
+- **Posizione sulla mappa** — il segnaposto della zona dell'immobile.
+
+---
+
+## Come si fa, passo per passo
+
+**Aggiungere un immobile**
+1. Aprite **Immobile** e premete **+** (nuovo).
+2. Compilate almeno: titolo, titolo breve, comune, provincia, tipologia, stato.
+3. Trascinate le **foto** (la prima sarà la copertina) e mettete il **segnaposto** sulla mappa.
+4. Premete **Publish** (Pubblica). L'immobile compare sul sito in pochi istanti.
+
+**Modificare prezzo, foto o descrizione**
+- Aprite l'immobile, cambiate ciò che serve, premete **Publish**.
+
+**Mettere un immobile in evidenza in home**
+- Aprite l'immobile, attivate **In evidenza in home**, **Publish**.
+
+**Segnare un immobile come venduto**
+- Aprite l'immobile, mettete **Stato → Venduto** (o Affittato), **Publish**.
+- Sparisce automaticamente dal sito e resta solo nel contatore "venduti di recente".
+  **Nessun immobile venduto resta pubblico, mai.** (Non serve cancellarlo: così resta in archivio.)
+
+**Gestire le recensioni**
+- Aprite **Recensione → +** e compilate **Testo**, **Nome**, **Fonte** (es. "Recensione Google")
+  e **Ordine** (numero che decide la posizione: più basso = prima). **Publish**.
+
+> Suggerimento: **Publish** pubblica la modifica; finché non lo premete resta una bozza non
+> visibile sul sito. Per togliere un immobile dall'archivio del tutto c'è **Delete** (Elimina),
+> ma di norma per i venduti basta cambiare lo **Stato**.
 
 ---
 

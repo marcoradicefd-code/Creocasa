@@ -32,8 +32,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+env.local
 # ...but DO commit the template (placeholders only)
 !.env.local.example
+
+# local agent/editor config
+.claude/
 
 # vercel
 .vercel
